@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 $pages = array(
 	'home' => 'Home', 'franchise' => 'Franchise', 'apply' => 'Apply', 'apply-thank-you' => 'Application thank-you',
 	'discover' => 'Discover', 'menu' => 'Menu', 'about' => 'About', 'real-estate' => 'Real estate', 'careers' => 'Careers',
-	'contact' => 'Contact', 'legal' => 'Legal', 'news' => 'News',
+	'contact' => 'Contact', 'legal' => 'Legal', 'news' => 'News', 'markets' => 'Markets', 'chibboq' => 'ChiBBoQ and friends',
 );
 $keys_seen = array();
 
@@ -58,6 +58,10 @@ $acf_field = function ( $prefix, $f ) use ( &$acf_field, &$keys_seen ) {
 				'min'           => '',
 				'max'           => '',
 			);
+			break;
+		case 'multiselect':
+			$out += array( 'type' => 'select', 'choices' => (array) $args['choices'], 'default_value' => array_values( (array) $f['default'] ), 'return_format' => 'value', 'multiple' => 1, 'ui' => 1, 'allow_null' => 1 );
+			$help = trim( $help . ' Type to search. Empty = the design\'s list.' );
 			break;
 		case 'message':
 			$out['name'] = '';

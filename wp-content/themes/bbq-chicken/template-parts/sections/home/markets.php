@@ -10,7 +10,8 @@ include __DIR__ . '/_shared.php';
 <section class="section markets" id="markets" aria-labelledby="markets-title">
   <div class="section-head">
     <span class="eyebrow eyebrow--glass"><?php bbq_text( 'markets_eyebrow', 'Markets', 'Label' ); ?></span>
-    <h2 class="h2" id="markets-title"><?php bbq_text( 'markets_title', 'Where we\'re growing', 'Heading' ); ?></h2>
+    <?php $htag = bbq_section_heading_tag(); ?>
+    <<?php echo $htag; // phpcs:ignore WordPress.Security.EscapeOutput -- h1 or h2 ?> class="h2" id="markets-title"><?php bbq_text( 'markets_title', 'Where we\'re growing', 'Heading' ); ?></<?php echo $htag; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
     <p class="lead"><?php bbq_textarea( 'markets_lead', 'We\'re building bb.q Chicken right across Europe, one market at a time, with the right local partners beside us. Wherever you are on the continent, if you can see the opportunity we\'d like to hear from you.', 'Intro text' ); ?></p>
   </div>
   <?php
@@ -46,7 +47,7 @@ include __DIR__ . '/_shared.php';
       <div class="btn-row">
         <?php $l = bbq_link( 'markets_btn1', array( 'label' => 'Submit your application', 'url' => 'page:apply' ), 'First button' ); ?>
         <a class="btn btn--cream"<?php bbq_link_attrs( $l ); ?>><?php bbq_e( $l['label'] ); ?> <span class="btn__chip"><?php bbq_icon( 'arrow' ); ?></span></a>
-        <?php $l = bbq_link( 'markets_btn2', array( 'label' => 'See all markets', 'url' => 'page:discover' ), 'Second button' ); ?>
+        <?php $l = bbq_link( 'markets_btn2', array( 'label' => 'Where is bb.q Chicken?', 'url' => '#world-map' ), 'Second button (#world-map opens the world map pop-up)' ); ?>
         <a class="btn btn--outline-light"<?php bbq_link_attrs( $l ); ?>><?php bbq_e( $l['label'] ); ?> <span class="btn__chip"><?php bbq_icon( 'arrow' ); ?></span></a>
       </div>
     </div>

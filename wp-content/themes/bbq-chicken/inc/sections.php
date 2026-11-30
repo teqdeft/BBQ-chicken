@@ -24,7 +24,7 @@ function bbq_default_sections( $key ) {
 
 /** Page templates that are built from sections. */
 function bbq_section_pages() {
-	return array( 'home', 'franchise', 'apply', 'apply-thank-you', 'discover', 'menu', 'about', 'real-estate', 'careers', 'contact', 'legal', 'news' );
+	return array( 'home', 'franchise', 'apply', 'apply-thank-you', 'discover', 'menu', 'markets', 'chibboq', 'about', 'real-estate', 'careers', 'contact', 'legal', 'news' );
 }
 
 /** The layouts stored in a page's "Sections" field (in order), or null when it was never filled in (an empty field counts as not filled in). */
@@ -52,12 +52,14 @@ function bbq_render_layout( $layout, $store ) {
 function bbq_render_page( $key, $post_id ) {
 	$stored = bbq_stored_sections( $post_id );
 	if ( null === $stored ) {
-		foreach ( bbq_default_sections( $key ) as $layout ) {
+		foreach ( bbq_default_sections( $key ) as $i => $layout ) {
+			$GLOBALS['bbq_section_i'] = $i;
 			bbq_render_layout( $layout, (int) $post_id );
 		}
 		return;
 	}
 	foreach ( $stored as $i => $layout ) {
+		$GLOBALS['bbq_section_i'] = $i;
 		bbq_render_layout(
 			$layout,
 			array(
@@ -67,6 +69,11 @@ function bbq_render_page( $key, $post_id ) {
 			)
 		);
 	}
+}
+
+/** Heading tag for a section's title: h1 when the section opens the page (e.g. Markets on its own page), else h2. */
+function bbq_section_heading_tag() {
+	return isset( $GLOBALS['bbq_section_i'] ) && 0 === $GLOBALS['bbq_section_i'] ? 'h1' : 'h2';
 }
 
 /** The fields of one section (its file run in schema mode). */

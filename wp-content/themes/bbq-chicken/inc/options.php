@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 function bbq_site_schema() {
-	return bbq_collect_schema( array( 'site-header', 'site-footer', 'site-settings' ), 'options' );
+	return bbq_collect_schema( array( 'site-header', 'site-footer', 'site-settings', 'world-map' ), 'options' );
 }
 
 /**

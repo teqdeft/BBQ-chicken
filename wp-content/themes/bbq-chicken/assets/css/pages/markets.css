@@ -1,0 +1,7 @@
+/* Markets page: the home page's Markets section (styles.css "8. Markets") opens the page, so it starts
+   below the fixed header instead of at the top of the window. */
+.page-markets .markets:first-child { padding-top: calc(var(--header-top) + var(--header-h) + 96px); }
+
+@media (max-width: 767px) {
+  .page-markets .markets:first-child { padding-top: calc(var(--header-top) + var(--header-h) + 48px); }
+}

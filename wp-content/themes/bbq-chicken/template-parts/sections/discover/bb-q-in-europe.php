@@ -12,7 +12,7 @@ include __DIR__ . '/_shared.php';
     <span class="eyebrow"><?php bbq_text( 'presence_eyebrow', 'bb.q in Europe', 'Label' ); ?></span>
     <h2 class="h2" id="presence-title"><?php bbq_text( 'presence_title', 'Where you\'ll find bb.q in Europe', 'Heading' ); ?></h2>
     <p class="lead"><?php bbq_textarea( 'presence_lead', 'bb.q runs restaurants in 57 countries worldwide. In Europe we\'re already in Spain and the UK, and every other market is open for enquiries.', 'Intro text' ); ?></p>
-    <?php $presence_cta = bbq_link( 'presence_cta', array( 'label' => 'See the European markets', 'url' => 'page:home#markets' ), 'Button' ); ?>
+    <?php $presence_cta = bbq_link( 'presence_cta', array( 'label' => 'See the European markets', 'url' => 'page:markets' ), 'Button' ); ?>
     <?php if ( $presence_cta['label'] ) : ?>
     <div class="btn-row"><a class="btn btn--outline-dark"<?php bbq_link_attrs( $presence_cta ); ?>><?php bbq_e( $presence_cta['label'] ); ?> <span class="btn__chip"><?php bbq_icon( 'arrow' ); ?></span></a></div>
     <?php endif; ?>

@@ -16,6 +16,11 @@
  *   3  The cookie policy shows Cookiebot's list of cookies ([cookie_declaration]) at the end of section 4.
  *   4  BLT's feedback (25 Nov 2026): the social media links, ChiBBoQ's Instagram behind the "Follow ChiBBoQ"
  *      buttons, and the boneless photo for "Real Korean Fried Chicken" (food card and Menu).
+ *   5  BLT's structure and UX feedback (30 Nov 2026): own pages for Markets and for ChiBBoQ and friends; Markets
+ *      leaves the top level of the header menu and sits under both "Discover bb.q" and "Franchise"; menu links to
+ *      #markets and #chibboq point at the new pages; the Markets section's second button opens the world map
+ *      pop-up ("Where is bb.q Chicken?"); Discover's "See the European markets" goes to the Markets page.
+ *   6  Footer credit: "Studio Ubique" links to studioubique.com.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -687,10 +692,201 @@ function bbq_content_update_4() {
 	return $log;
 }
 
+/** A page using page-templates/<key>.php, created (with its sections in ACF) when there is none yet. Returns its id. */
+function bbq_ensure_page( $key, &$log ) {
+	$page = bbq_find_page( $key );
+	if ( ! $page ) {
+		$t  = bbq_templates()[ $key ];
+		$id = wp_insert_post(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+				'post_title'  => $t['title'],
+				'post_name'   => $t['slug'],
+				'meta_input'  => array( '_wp_page_template' => 'page-templates/' . $key . '.php' ),
+			)
+		);
+		if ( ! $id || is_wp_error( $id ) ) {
+			return 0;
+		}
+		$log[] = 'Page created: ' . $t['title'] . '.';
+		$page  = get_post( $id );
+	}
+	if ( null === bbq_stored_sections( $page->ID ) && bbq_acf_ready() ) {
+		bbq_acf_migrate_page( $page->ID );
+	}
+	return (int) $page->ID;
+}
+
+/** Turn a menu item into a link to a page (keeps its title, place and classes). */
+function bbq_menu_item_to_page( $menu_id, $item, $page_id ) {
+	return wp_update_nav_menu_item(
+		$menu_id,
+		$item->ID,
+		array(
+			'menu-item-title'     => $item->title,
+			'menu-item-status'    => 'publish',
+			'menu-item-parent-id' => (int) $item->menu_item_parent,
+			'menu-item-position'  => (int) $item->menu_order,
+			'menu-item-classes'   => implode( ' ', array_filter( (array) $item->classes ) ),
+			'menu-item-target'    => $item->target,
+			'menu-item-type'      => 'post_type',
+			'menu-item-object'    => 'page',
+			'menu-item-object-id' => (int) $page_id,
+		)
+	);
+}
+
+/** Is this menu item a custom link to #<hash> on the given page? */
+function bbq_menu_item_links_to( $item, $page_url, $hash ) {
+	if ( 'custom' !== $item->type ) {
+		return false;
+	}
+	$parts = explode( '#', (string) $item->url, 2 );
+	return 2 === count( $parts ) && $hash === $parts[1] && untrailingslashit( $parts[0] ) === untrailingslashit( $page_url );
+}
+
+/** 5 · BLT's structure and UX feedback of 30 November 2026 (see the top of this file). */
+function bbq_content_update_5() {
+	$log      = array();
+	$markets  = bbq_ensure_page( 'markets', $log );
+	$chibboq  = bbq_ensure_page( 'chibboq', $log );
+	$discover = bbq_find_page( 'discover' );
+	if ( ! $markets || ! $chibboq ) {
+		return $log;
+	}
+	$home_url     = bbq_page_url( 'home' );
+	$discover_url = $discover ? get_permalink( $discover ) : '';
+
+	// Menus: #markets and #chibboq links → the new pages; Markets off the top level, under Discover bb.q too
+	$locations = get_nav_menu_locations();
+	foreach ( array( 'primary', 'footer' ) as $location ) {
+		if ( empty( $locations[ $location ] ) ) {
+			continue;
+		}
+		$menu_id = (int) $locations[ $location ];
+		$items   = (array) wp_get_nav_menu_items( $menu_id, array( 'post_status' => 'any' ) );
+		$n       = 0;
+		foreach ( $items as $item ) {
+			if ( bbq_menu_item_links_to( $item, $home_url, 'markets' ) ) {
+				if ( 'primary' === $location && ! (int) $item->menu_item_parent ) {
+					wp_delete_post( $item->ID, true );
+				} else {
+					bbq_menu_item_to_page( $menu_id, $item, $markets );
+				}
+				$n++;
+			} elseif ( $discover_url && bbq_menu_item_links_to( $item, $discover_url, 'chibboq' ) ) {
+				bbq_menu_item_to_page( $menu_id, $item, $chibboq );
+				$n++;
+			}
+		}
+		if ( 'primary' === $location && $discover ) {
+			$n += bbq_menu_add_markets_to_discover( $menu_id, (int) $discover->ID, $markets, $chibboq );
+		}
+		if ( $n ) {
+			$log[] = ( 'primary' === $location ? 'Header' : 'Footer' ) . ' menu: Markets and ChiBBoQ and friends link to their own pages (' . $n . ').';
+		}
+	}
+
+	// Markets section on the home page: the second button opens the world map pop-up
+	$home = (int) get_option( 'page_on_front' );
+	$i    = $home ? bbq_section_index( $home, 'home_markets' ) : false;
+	if ( false !== $i ) {
+		$key  = 'sections_' . $i . '_markets_btn2';
+		$link = get_post_meta( $home, $key, true );
+		if ( is_array( $link ) && isset( $link['title'] ) && 'See all markets' === trim( (string) $link['title'] ) ) {
+			update_post_meta( $home, $key, array( 'title' => 'Where is bb.q Chicken?', 'url' => '#world-map', 'target' => '' ) );
+			$log[] = 'Home, Markets: "Where is bb.q Chicken?" opens the world map pop-up.';
+		}
+	}
+
+	// Discover, "bb.q in Europe": "See the European markets" → the Markets page
+	$i = $discover ? bbq_section_index( $discover->ID, 'discover_bb_q_in_europe' ) : false;
+	if ( false !== $i ) {
+		$key  = 'sections_' . $i . '_presence_cta';
+		$link = get_post_meta( $discover->ID, $key, true );
+		$url  = is_array( $link ) && isset( $link['url'] ) ? (string) $link['url'] : '';
+		$at   = explode( '#', $url, 2 );
+		if ( 2 === count( $at ) && 'markets' === $at[1] && untrailingslashit( $at[0] ) === untrailingslashit( $home_url ) ) {
+			$link['url'] = get_permalink( $markets );
+			update_post_meta( $discover->ID, $key, $link );
+			$log[] = 'Discover: "See the European markets" goes to the Markets page.';
+		}
+	}
+	return $log;
+}
+
+/** Add Markets under "Discover bb.q" in the header menu (after ChiBBoQ and friends), unless it is there already. Returns 1 when added. */
+function bbq_menu_add_markets_to_discover( $menu_id, $discover_id, $markets_id, $chibboq_id ) {
+	global $wpdb;
+	$items  = (array) wp_get_nav_menu_items( $menu_id, array( 'post_status' => 'any' ) );
+	$parent = null;
+	foreach ( $items as $item ) {
+		if ( ! (int) $item->menu_item_parent && 'post_type' === $item->type && (int) $item->object_id === $discover_id ) {
+			$parent = $item;
+			break;
+		}
+	}
+	if ( ! $parent ) {
+		return 0;
+	}
+	$after = (int) $parent->menu_order;
+	foreach ( $items as $item ) {
+		if ( (int) $item->menu_item_parent !== (int) $parent->ID ) {
+			continue;
+		}
+		if ( 'post_type' === $item->type && (int) $item->object_id === $markets_id ) {
+			return 0; // already there
+		}
+		if ( 'post_type' === $item->type && (int) $item->object_id === $chibboq_id ) {
+			$after = (int) $item->menu_order;
+		}
+	}
+	if ( $after === (int) $parent->menu_order ) {
+		// no ChiBBoQ item: after the last item of the dropdown
+		foreach ( $items as $item ) {
+			if ( (int) $item->menu_item_parent === (int) $parent->ID ) {
+				$after = max( $after, (int) $item->menu_order );
+			}
+		}
+	}
+	// make room: every item after that position moves down one
+	foreach ( $items as $item ) {
+		if ( (int) $item->menu_order > $after ) {
+			$wpdb->update( $wpdb->posts, array( 'menu_order' => (int) $item->menu_order + 1 ), array( 'ID' => $item->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $item->ID );
+		}
+	}
+	$id = wp_update_nav_menu_item(
+		$menu_id,
+		0,
+		array(
+			'menu-item-title'     => 'Markets',
+			'menu-item-status'    => 'publish',
+			'menu-item-parent-id' => (int) $parent->ID,
+			'menu-item-position'  => $after + 1,
+			'menu-item-type'      => 'post_type',
+			'menu-item-object'    => 'page',
+			'menu-item-object-id' => $markets_id,
+		)
+	);
+	return $id && ! is_wp_error( $id ) ? 1 : 0;
+}
+
+/** 6 · Footer credit: "Studio Ubique" links to studioubique.com (while the credit line is still the design's text). */
+function bbq_content_update_6() {
+	$n = bbq_option_swap(
+		'footer_love',
+		'Made with love {heart} by Studio Ubique',
+		'Made with love {heart} by <a href="https://www.studioubique.com/" target="_blank" rel="noopener">Studio Ubique</a>'
+	);
+	return $n ? array( 'Footer: "Studio Ubique" links to studioubique.com.' ) : array();
+}
+
 /** Run the updates this site has not had yet. */
 function bbq_content_updates() {
 	$done    = (int) get_option( 'bbq_content_version', 0 );
-	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4' );
+	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4', 5 => 'bbq_content_update_5', 6 => 'bbq_content_update_6' );
 	$log     = array();
 	foreach ( $updates as $version => $fn ) {
 		if ( $version <= $done ) {

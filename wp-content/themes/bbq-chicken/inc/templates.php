@@ -64,6 +64,24 @@ function bbq_templates() {
 			'seo'    => 'The menu – bb.q Chicken Europe',
 			'desc'   => 'Golden, crispy and sauced your way: Real Korean Fried Chicken, tenders, burgers, wraps and bowls, nine sauces and Korean sides.',
 		),
+		'markets'         => array(
+			'title'  => 'Markets',
+			'slug'   => 'markets',
+			'body'   => 'page-markets',
+			'css'    => 'markets',
+			'active' => 'franchise',
+			'seo'    => 'Markets – where bb.q Chicken is growing in Europe | bb.q Chicken Europe',
+			'desc'   => 'Where bb.q Chicken is active in Europe and where we\'re looking for partners. Every European market is open for enquiries, and bb.q already runs restaurants in 57 countries worldwide.',
+		),
+		'chibboq'         => array(
+			'title'  => 'ChiBBoQ and friends',
+			'slug'   => 'chibboq',
+			'body'   => 'page-chibboq',
+			'css'    => 'chibboq',
+			'active' => 'discover',
+			'seo'    => 'ChiBBoQ and friends – bb.q Chicken Europe',
+			'desc'   => 'Meet ChiBBoQ, Ollie and Chiky, the softest residents of Genesis Village, and follow them on Instagram and TikTok.',
+		),
 		'about'           => array(
 			'title'  => 'About BLT Global Brands',
 			'slug'   => 'about',
@@ -133,7 +151,7 @@ function bbq_templates() {
 
 /** Page templates offered in the page editor's "Template" list (everything except news + home). */
 function bbq_page_template_keys() {
-	return array( 'franchise', 'apply', 'apply-thank-you', 'discover', 'menu', 'about', 'real-estate', 'careers', 'contact', 'legal' );
+	return array( 'franchise', 'apply', 'apply-thank-you', 'discover', 'menu', 'markets', 'chibboq', 'about', 'real-estate', 'careers', 'contact', 'legal' );
 }
 
 /** Template key for a page/post id (used in the admin as well as on the front end). */
@@ -229,6 +247,7 @@ add_action(
 		wp_enqueue_style( 'pretendard', 'https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css', array(), null );
 		$css( 'bbq-styles', 'css/styles.css', array( 'pretendard' ) );
 		$css( 'bbq-apply-modal', 'css/apply-modal.css', array( 'bbq-styles' ) );
+		$css( 'bbq-world-map', 'css/world-map.css', array( 'bbq-styles' ) );
 		$css( 'bbq-motion', 'css/motion.css', array( 'bbq-styles' ) );
 		$t = bbq_current_template();
 		if ( $t && ! empty( $t['css'] ) ) {
@@ -254,6 +273,7 @@ add_action(
 		$js( 'bbq-apply', 'js/apply.js' );
 		$js( 'bbq-motion', 'js/motion.js' );
 		$js( 'bbq-map', 'js/map.js' );
+		$js( 'bbq-world-map', 'js/world-map.js' );
 		wp_localize_script(
 			'bbq-apply',
 			'bbqSite',

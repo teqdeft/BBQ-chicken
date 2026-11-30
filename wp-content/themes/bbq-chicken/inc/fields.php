@@ -160,6 +160,13 @@ function bbq_acf_value( $store, $name, $type, $args, &$found ) {
 			}
 			$found = true;
 			return $ids;
+		case 'multiselect':
+			$values = array_values( array_filter( array_map( 'strval', (array) maybe_unserialize( $raw ) ), 'strlen' ) );
+			if ( ! $values ) {
+				return null; // nothing picked: the design's list
+			}
+			$found = true;
+			return $values;
 		case 'rows':
 			$count = (int) $raw;
 			if ( $count < 1 ) {
@@ -230,6 +237,17 @@ function bbq_link( $key, $default, $label = '' ) {
 function bbq_select( $key, $default, $label, $choices ) {
 	$value = bbq_field( $key, 'select', $label, $default, array( 'choices' => $choices ) );
 	return array_key_exists( $value, $choices ) ? $value : $default;
+}
+
+/**
+ * Several choices from a list (an ACF select with multiple values and search): array of the picked values that
+ * are in $choices, in the editor's order. $default: array of values. Empty = the default list.
+ */
+function bbq_multiselect( $key, $default, $label, $choices, $args = array() ) {
+	$values = bbq_field( $key, 'multiselect', $label, array_values( (array) $default ), array( 'choices' => $choices ) + $args );
+	return array_values( array_unique( array_filter( array_map( 'strval', (array) $values ), function ( $v ) use ( $choices ) {
+		return array_key_exists( $v, $choices );
+	} ) ) );
 }
 
 /**

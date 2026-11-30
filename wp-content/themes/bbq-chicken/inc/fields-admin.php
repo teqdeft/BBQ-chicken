@@ -241,6 +241,13 @@ function bbq_render_control( $type, $value, $name, $default, $args = array() ) {
 		case 'toggle':
 			echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( $name ) . '" value="1"' . checked( (bool) $value, true, false ) . '> On</label>';
 			break;
+		case 'multiselect':
+			echo '<select multiple size="12" class="widefat" name="' . esc_attr( $name ) . '[]">';
+			foreach ( (array) $args['choices'] as $k => $label ) {
+				echo '<option value="' . esc_attr( $k ) . '"' . ( in_array( (string) $k, array_map( 'strval', (array) $value ), true ) ? ' selected' : '' ) . '>' . esc_html( $label ) . '</option>';
+			}
+			echo '</select>';
+			break;
 		case 'rows':
 			bbq_render_rows( $value, $name, (array) $args['fields'], $default );
 			break;
@@ -364,6 +371,16 @@ function bbq_sanitize_value( $type, $raw, $default, $args = array() ) {
 			return isset( $args['choices'] ) && array_key_exists( $raw, $args['choices'] ) ? $raw : $default;
 		case 'toggle':
 			return empty( $raw ) ? 0 : 1;
+		case 'multiselect':
+			$choices = isset( $args['choices'] ) ? (array) $args['choices'] : array();
+			return array_values(
+				array_filter(
+					array_map( 'strval', (array) $raw ),
+					function ( $v ) use ( $choices ) {
+						return array_key_exists( $v, $choices );
+					}
+				)
+			);
 		default:
 			return sanitize_text_field( (string) $raw );
 	}
@@ -381,6 +398,8 @@ function bbq_normalize_for_compare( $value, $f ) {
 			return trim( str_replace( "\r\n", "\n", (string) $value ) );
 		case 'toggle':
 			return (bool) $value;
+		case 'multiselect':
+			return array_values( array_map( 'strval', (array) $value ) );
 		case 'rows':
 			$rows = array();
 			foreach ( (array) $value as $row ) {

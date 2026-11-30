@@ -1,0 +1,143 @@
+/* ==========================================================================
+   "Where is bb.q Chicken?" world map pop-up (assets/js/world-map.js, templates/world-map.php).
+   Same dialog frame as the application pop-up (apply-modal.css); the card follows the Markets section
+   (dark with the red glow). Phones: a full-screen sheet.
+   ========================================================================== */
+
+html.world-modal-open { overflow: hidden; scrollbar-gutter: stable; }
+
+.world-modal { position: fixed; inset: 0; z-index: 300; }
+.world-modal[hidden] { display: none !important; }
+.world-modal__backdrop {
+  position: absolute; inset: 0;
+  background: rgba(34, 30, 31, .72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.world-modal__scroller {
+  position: absolute; inset: 0;
+  display: flex;
+  padding: 40px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.world-modal__dialog {
+  position: relative;
+  width: 100%; max-width: 1200px;
+  margin: auto;
+  padding: 64px 64px 56px;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, .08);
+  color: var(--white);
+  background: radial-gradient(70% 40% at 50% 0%, #5A171E 0%, #3C1A1D 45%, #221E1F 100%), #221E1F;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
+  opacity: 0;
+  transform: translateY(16px) scale(.985);
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+.world-modal__dialog:focus { outline: none; }
+.world-modal.is-open .world-modal__backdrop { opacity: 1; }
+.world-modal.is-open .world-modal__dialog { opacity: 1; transform: none; }
+
+.world-modal__close {
+  position: absolute; top: 20px; right: 20px; z-index: 3;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--cream); color: var(--char);
+  display: grid; place-items: center;
+  transition: transform .2s ease;
+}
+.world-modal__close:hover { transform: rotate(90deg); }
+.world-modal__close svg { width: 14px; height: 14px; }
+.world-modal__close:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* Head */
+.world-modal__head { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.world-modal__head .h2 { max-width: 760px; }
+.world-modal__head .lead { max-width: 680px; color: var(--muted-light); }
+
+/* Map */
+.world-modal__map { position: relative; margin: 48px 0 0; }
+.world-modal__canvas { aspect-ratio: 1000 / 440; }
+.world-modal__canvas svg { display: block; width: 100%; height: 100%; }
+.world-modal__canvas .wm-land path {
+  fill: rgba(245, 241, 232, .13);
+  stroke: #221E1F; stroke-width: .5; stroke-linejoin: round;
+  transition: fill .15s ease;
+}
+.world-modal__canvas .wm-land path.is-on { fill: var(--red); }
+.world-modal__canvas .wm-dots circle { display: none; fill: var(--red); stroke: var(--white); stroke-width: 1.2; }
+.world-modal__canvas .wm-dots circle.is-on { display: inline; }
+.world-modal__canvas .is-on.is-hot { fill: var(--yellow); }
+.world-modal__canvas .wm-dots circle.is-hot { stroke: var(--char); }
+.world-modal__map:not(.is-loaded) .world-modal__canvas {
+  border-radius: var(--radius-img);
+  background: rgba(245, 241, 232, .04);
+}
+.world-modal__legend { position: absolute; left: 0; bottom: 4px; display: flex; gap: 10px; }
+.world-modal__tip {
+  position: absolute; z-index: 2;
+  padding: 6px 10px;
+  border-radius: var(--radius-tag);
+  background: var(--cream); color: var(--char);
+  font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+.world-modal__tip[hidden] { display: none; }
+
+/* Country list */
+.world-modal__list { margin-top: 48px; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, .14); }
+.world-modal__list-title { font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.005em; }
+.world-modal__regions { columns: 4 200px; column-gap: 40px; margin-top: 28px; }
+.world-modal__region { break-inside: avoid; margin-bottom: 28px; }
+.world-modal__region-title {
+  margin-bottom: 10px;
+  font-size: 12px; font-weight: 700; line-height: 18px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--yellow);
+}
+.world-modal__region li {
+  padding: 3px 0;
+  font-size: 15px; line-height: 1.4;
+  color: var(--muted-light);
+  cursor: default;
+  transition: color .15s ease;
+}
+.world-modal__region li:hover,
+.world-modal__region li:focus-visible { color: var(--white); outline: none; }
+.world-modal__region li:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.world-modal__cta { margin-top: 12px; }
+
+@media (max-width: 1199px) {
+  .world-modal__dialog { padding: 56px 40px 48px; }
+  .world-modal__regions { columns: 3 180px; }
+}
+
+/* Phones: full-screen sheet; the map shows the whole world and the list does the rest */
+@media (max-width: 767px) {
+  .world-modal__backdrop { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .world-modal__scroller { display: block; padding: 0; } /* block: the sheet grows with its content (a flex row would cap it at the screen height) */
+  .world-modal__dialog {
+    min-height: 100%;
+    margin: 0;
+    padding: 72px 20px 40px;
+    border: 0; border-radius: 0;
+    transform: translateY(24px);
+  }
+  .world-modal__close { position: fixed; top: 12px; right: 12px; }
+  .world-modal__head { gap: 16px; }
+  .world-modal__head .h2 { font-size: 36px; }
+  .world-modal__map { margin-top: 32px; }
+  .world-modal__legend { position: static; margin-top: 12px; }
+  .world-modal__list { margin-top: 32px; padding-top: 28px; }
+  .world-modal__regions { columns: 2 140px; column-gap: 20px; margin-top: 20px; }
+  .world-modal__region { margin-bottom: 22px; }
+  .world-modal__region li { font-size: 14px; }
+  .world-modal__cta { margin-top: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-modal__backdrop, .world-modal__dialog, .world-modal__close { transition: none; }
+}

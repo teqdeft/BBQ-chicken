@@ -41,6 +41,7 @@ function bbq_layouts() {
 		'discover_chicken_university' => array( 'page' => 'discover', 'label' => 'Chicken University', 'file' => 'template-parts/sections/discover/chicken-university.php' ),
 		'discover_chibboq' => array( 'page' => 'discover', 'label' => 'ChiBBoQ (mascot)', 'file' => 'template-parts/sections/discover/chibboq.php' ),
 		'discover_closing_call_to_action' => array( 'page' => 'discover', 'label' => 'Closing call to action', 'file' => 'template-parts/sections/discover/closing-call-to-action.php' ),
+		'chibboq_follow' => array( 'page' => 'chibboq', 'label' => 'Follow ChiBBoQ (Instagram and TikTok)', 'file' => 'template-parts/sections/chibboq/follow.php' ),
 		'menu_hero' => array( 'page' => 'menu', 'label' => 'Hero', 'file' => 'template-parts/sections/menu/hero.php' ),
 		'menu_meals' => array( 'page' => 'menu', 'label' => 'Meals and boxes', 'file' => 'template-parts/sections/menu/meals.php' ),
 		'menu_the_chicken' => array( 'page' => 'menu', 'label' => 'The chicken', 'file' => 'template-parts/sections/menu/the-chicken.php' ),

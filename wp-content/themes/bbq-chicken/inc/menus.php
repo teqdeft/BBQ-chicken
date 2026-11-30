@@ -26,12 +26,13 @@ function bbq_default_menus() {
 	$discover  = array(
 		array( 'title' => 'Our story', 'url' => 'page:discover' ),
 		array( 'title' => 'The menu', 'url' => 'page:menu' ),
-		array( 'title' => 'ChiBBoQ and friends', 'url' => 'page:discover#chibboq' ),
+		array( 'title' => 'ChiBBoQ and friends', 'url' => 'page:chibboq' ),
+		array( 'title' => 'Markets', 'url' => 'page:markets' ),
 		array( 'title' => 'News', 'url' => 'page:news' ),
 	);
 	$franchise = array(
 		array( 'title' => 'Franchise opportunity', 'url' => 'page:franchise' ),
-		array( 'title' => 'Markets', 'url' => 'page:home#markets' ),
+		array( 'title' => 'Markets', 'url' => 'page:markets' ),
 		array( 'title' => 'FAQ', 'url' => 'page:franchise#faq' ),
 		array( 'title' => 'Submit your application', 'url' => 'page:apply' ),
 	);
@@ -39,18 +40,19 @@ function bbq_default_menus() {
 		'primary' => array(
 			array( 'title' => 'Discover bb.q', 'url' => 'page:discover', 'children' => $discover ),
 			array( 'title' => 'Franchise', 'url' => 'page:franchise', 'children' => $franchise ),
-			array( 'title' => 'Markets', 'url' => 'page:home#markets' ),
 			array( 'title' => 'Real estate', 'url' => 'page:real-estate' ),
 			array( 'title' => 'Careers', 'url' => 'page:careers' ),
 		),
 		'footer'  => array(
-			array( 'title' => 'Discover', 'url' => '#', 'children' => $discover ),
+			array( 'title' => 'Discover', 'url' => '#', 'children' => array_values( array_filter( $discover, function ( $item ) {
+				return 'page:markets' !== $item['url']; // Markets is in the Franchise column
+			} ) ) ),
 			array(
 				'title'    => 'Franchise',
 				'url'      => '#',
 				'children' => array(
 					array( 'title' => 'Franchise opportunity', 'url' => 'page:franchise' ),
-					array( 'title' => 'Markets', 'url' => 'page:home#markets' ),
+					array( 'title' => 'Markets', 'url' => 'page:markets' ),
 					array( 'title' => 'Real estate', 'url' => 'page:real-estate' ),
 					array( 'title' => 'FAQ', 'url' => 'page:franchise#faq' ),
 					array( 'title' => 'Submit your application', 'url' => 'page:apply' ),

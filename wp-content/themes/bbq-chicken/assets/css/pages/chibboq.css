@@ -1,0 +1,68 @@
+/* ChiBBoQ and friends page: Discover's ChiBBoQ section (styles.css "10. Mascot") opens the page below the
+   fixed header, then "Follow ChiBBoQ": one card per account (icon, name, handle, two posts). */
+.page-chibboq .mascot:first-child { padding-top: calc(var(--header-top) + var(--header-h) + 72px); }
+
+.follow { padding-top: 112px; padding-bottom: 128px; background: var(--cream); color: var(--char); }
+.follow .lead { color: var(--muted); }
+.follow__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 1120px;
+  margin: 56px auto 0;
+}
+.follow-card {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--white);
+  color: var(--char);
+  box-shadow: 0 1px 0 rgba(34, 30, 31, .06), 0 16px 32px rgba(34, 30, 31, .06);
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+}
+.follow-card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(34, 30, 31, .06), 0 24px 40px rgba(34, 30, 31, .12); }
+.follow-card:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.follow-card__top { display: flex; align-items: center; gap: 12px; padding: 4px 4px 0; min-width: 0; }
+.follow-card__icon {
+  flex: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--red); color: var(--white);
+}
+.follow-card__icon svg { width: 20px; height: 20px; }
+.follow-card__name { font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+.follow-card__handle { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; color: var(--muted); }
+.follow-card__chip {
+  flex: none;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--char); color: var(--cream);
+  transition: transform .2s ease, background-color .2s ease;
+}
+.follow-card__chip svg { width: 10px; height: 10px; }
+.follow-card:hover .follow-card__chip { transform: translateX(3px); background: var(--red); }
+.follow-card__media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.follow-card__media img { width: 100%; height: auto; aspect-ratio: 380 / 340; object-fit: cover; border-radius: var(--radius-img); }
+
+@media (max-width: 1199px) {
+  .follow__grid { gap: 20px; }
+}
+@media (max-width: 767px) {
+  .page-chibboq .mascot:first-child { padding-top: calc(var(--header-top) + var(--header-h) + 32px); }
+  .follow { padding: 56px 20px 64px; }
+  .follow__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
+  .follow-card { padding: 12px; gap: 12px; }
+  .follow-card__top { gap: 8px; padding: 0; }
+  .follow-card__icon { width: 36px; height: 36px; }
+  .follow-card__icon svg { width: 18px; height: 18px; }
+  .follow-card__name { font-size: 17px; }
+  .follow-card__handle { font-size: 13px; }
+  .follow-card__chip { width: 28px; height: 28px; }
+  .follow-card__media { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .follow-card, .follow-card__chip { transition: none; }
+  .follow-card:hover { transform: none; }
+}

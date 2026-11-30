@@ -83,6 +83,8 @@ function bbq_acf_convert( $type, $value, $args, $key_prefix, $name ) {
 			return (int) $value;
 		case 'posts': // a picker: post ids
 			return array_values( array_filter( array_map( 'intval', (array) $value ) ) );
+		case 'multiselect':
+			return array_values( array_map( 'strval', (array) $value ) );
 		case 'message': // a note for editors: no value
 			return '';
 		case 'rows':
