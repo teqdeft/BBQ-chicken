@@ -21,6 +21,8 @@
  *      #markets and #chibboq point at the new pages; the Markets section's second button opens the world map
  *      pop-up ("Where is bb.q Chicken?"); Discover's "See the European markets" goes to the Markets page.
  *   6  Footer credit: "Studio Ubique" links to studioubique.com.
+ *   7  BLT's Spanish copy (brief of 30 Nov 2026): inc/translations-es.php as human-reviewed TranslatePress
+ *      translations. Runs again on a later admin visit if TranslatePress or Spanish wasn't ready yet.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -883,16 +885,91 @@ function bbq_content_update_6() {
 	return $n ? array( 'Footer: "Studio Ubique" links to studioubique.com.' ) : array();
 }
 
-/** Run the updates this site has not had yet. */
+/**
+ * Save translations as human-reviewed TranslatePress entries ($pairs: English text as TranslatePress stores it =>
+ * translation). Texts the dictionary doesn't have yet are added first. Returns the number saved, or false when
+ * TranslatePress or the language isn't available.
+ */
+function bbq_trp_save_translations( $pairs, $language ) {
+	global $wpdb;
+	if ( ! class_exists( 'TRP_Translate_Press' ) || ! $pairs ) {
+		return false;
+	}
+	$trp      = TRP_Translate_Press::get_trp_instance();
+	$settings = $trp->get_component( 'settings' )->get_settings();
+	$query    = $trp->get_component( 'query' );
+	if ( ! $query || empty( $settings['translation-languages'] ) || ! in_array( $language, (array) $settings['translation-languages'], true ) || $language === $settings['default-language'] ) {
+		return false;
+	}
+	$table = $query->get_table_name( $language );
+	$find  = function ( $originals ) use ( $wpdb, $table ) {
+		$rows = array();
+		foreach ( array_chunk( $originals, 100 ) as $chunk ) {
+			$sql = "SELECT id, original, block_type, original_id FROM `$table` WHERE original IN (" . implode( ',', array_fill( 0, count( $chunk ), '%s' ) ) . ') ORDER BY id';
+			foreach ( (array) $wpdb->get_results( $wpdb->prepare( $sql, $chunk ) ) as $row ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
+				// the table's collation ignores case and accents: keep exact matches only. Every exact row gets the
+				// translation (TranslatePress can hold duplicates of an original).
+				if ( in_array( $row->original, $chunk, true ) ) {
+					$rows[] = $row;
+				}
+			}
+		}
+		return $rows;
+	};
+	$originals = array_map( 'strval', array_keys( $pairs ) );
+	$rows      = $find( $originals );
+	$have      = array();
+	foreach ( $rows as $row ) {
+		$have[ $row->original ] = true;
+	}
+	$missing = array_values( array_diff( $originals, array_keys( $have ) ) );
+	if ( $missing ) {
+		$query->insert_strings( $missing, $language );
+		$rows = $find( $originals );
+	}
+	$update = array();
+	foreach ( $rows as $row ) {
+		if ( ! isset( $pairs[ $row->original ] ) ) {
+			continue;
+		}
+		$update[] = array(
+			'id'          => (int) $row->id,
+			'original'    => $row->original,
+			'translated'  => (string) $pairs[ $row->original ],
+			'status'      => $query->get_constant_human_reviewed(),
+			'block_type'  => (int) $row->block_type,
+			'original_id' => (int) $row->original_id,
+		);
+	}
+	foreach ( array_chunk( $update, 100 ) as $chunk ) {
+		$query->update_strings( $chunk, $language );
+	}
+	return count( $update );
+}
+
+/** 7 · BLT's Spanish copy (brief of 30 November 2026): inc/translations-es.php into TranslatePress. */
+function bbq_content_update_7() {
+	$n = bbq_trp_save_translations( include BBQ_DIR . '/inc/translations-es.php', 'es_ES' );
+	if ( false === $n ) {
+		return false; // TranslatePress or Spanish not ready: try again on a later visit
+	}
+	return array( 'Spanish: ' . $n . ' texts from BLT\'s copy brief (human-reviewed in TranslatePress).' );
+}
+
+/** Run the updates this site has not had yet. An update that returns false is tried again on the next visit. */
 function bbq_content_updates() {
 	$done    = (int) get_option( 'bbq_content_version', 0 );
-	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4', 5 => 'bbq_content_update_5', 6 => 'bbq_content_update_6' );
+	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4', 5 => 'bbq_content_update_5', 6 => 'bbq_content_update_6', 7 => 'bbq_content_update_7' );
 	$log     = array();
 	foreach ( $updates as $version => $fn ) {
 		if ( $version <= $done ) {
 			continue;
 		}
-		$log = array_merge( $log, (array) call_user_func( $fn ) );
+		$result = call_user_func( $fn );
+		if ( false === $result ) {
+			break;
+		}
+		$log = array_merge( $log, (array) $result );
 		update_option( 'bbq_content_version', $version, false );
 	}
 	return $log;
