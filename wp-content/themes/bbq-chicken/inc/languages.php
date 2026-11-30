@@ -184,6 +184,38 @@ function bbq_is_default_language() {
 	return empty( $TRP_LANGUAGE ) || empty( $settings['default-language'] ) || $TRP_LANGUAGE === $settings['default-language']; // phpcs:ignore WordPress.NamingConventions.ValidVariableName
 }
 
+/**
+ * A text for one place on the page, as HTML. Where a language has its own wording for this place
+ * (inc/translations-es-places.php, e.g. the footer's "Carreras" while the page is called "Empleo"), that wording
+ * is printed inside data-no-translation; otherwise the text as usual, for TranslatePress to translate.
+ * $html: the text may hold simple markup (printed through wp_kses_post).
+ */
+function bbq_place_text( $place, $text, $html = false ) {
+	global $TRP_LANGUAGE; // phpcs:ignore WordPress.NamingConventions.ValidVariableName
+	static $places = null;
+	$text = (string) $text;
+	if ( ! bbq_is_default_language() && 'es_ES' === $TRP_LANGUAGE ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName
+		if ( null === $places ) {
+			$places = (array) include BBQ_DIR . '/inc/translations-es-places.php';
+		}
+		$key = trim( wp_strip_all_tags( $text ) );
+		if ( isset( $places[ $place ][ $key ] ) ) {
+			return '<span data-no-translation>' . esc_html( $places[ $place ][ $key ] ) . '</span>';
+		}
+	}
+	return $html ? wp_kses_post( $text ) : esc_html( $text );
+}
+
+/** Is this text left out in the current language at this place? (Places listed under 'hide' in inc/translations-es-places.php.) */
+function bbq_place_hidden( $place, $text ) {
+	global $TRP_LANGUAGE; // phpcs:ignore WordPress.NamingConventions.ValidVariableName
+	if ( bbq_is_default_language() || 'es_ES' !== $TRP_LANGUAGE ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName
+		return false;
+	}
+	$places = (array) include BBQ_DIR . '/inc/translations-es-places.php';
+	return isset( $places['hide'][ $place ] ) && in_array( trim( wp_strip_all_tags( (string) $text ) ), (array) $places['hide'][ $place ], true );
+}
+
 /** A link to a language. (The links stand inside data-no-translation: TranslatePress leaves their address and name alone.) */
 function bbq_language_link( $lang, $class = '' ) {
 	return '<a' . ( '' !== $class ? ' class="' . esc_attr( $class ) . '"' : '' ) . ' href="' . esc_url( $lang['url'] ) . '" hreflang="' . esc_attr( $lang['tag'] ) . '" lang="' . esc_attr( $lang['tag'] ) . '"' . ( $lang['current'] ? ' aria-current="true"' : '' ) . '>' . esc_html( $lang['name'] ) . '</a>';

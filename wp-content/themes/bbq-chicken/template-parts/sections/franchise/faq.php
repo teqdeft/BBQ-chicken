@@ -42,6 +42,14 @@ include __DIR__ . '/_shared.php';
               array( 'q' => 'Is this website a franchise offer?', 'a' => 'This website serves as an informational platform for prospective partners interested in franchise opportunities with bb.q Chicken. It does not constitute a formal franchise offering, which will be provided upon review and approval of your application.' ),
           )
       );
+      $faq = array_values(
+          array_filter(
+              $faq,
+              function ( $item ) {
+                  return ! bbq_place_hidden( 'franchise-faq', $item['q'] );
+              }
+          )
+      );
       foreach ( $faq as $i => $item ) :
           ?>
       <details class="acc__item" name="faq"<?php echo 0 === $i ? ' open' : ''; ?>>

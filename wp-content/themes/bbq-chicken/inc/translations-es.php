@@ -6,7 +6,8 @@
  * (inc/content-updates.php); after that the translations are edited in TranslatePress as usual.
  *
  * One English text is one translation everywhere it appears, so where the brief asks for two different Spanish
- * versions of the same English text, one had to be chosen (marked "shared" below).
+ * versions of the same English text, the wording for the other place is in inc/translations-es-places.php
+ * (noted "elsewhere" below).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -24,17 +25,17 @@ return array(
 	'Discover' => 'Descubre',
 	'Our story' => 'Nuestra historia',
 	'The menu' => 'Menú',
-	'ChiBBoQ and friends' => 'ChiBBoQ y sus amigos', // shared: also the ChiBBoQ section heading (brief: footer "ChiBBoQ", heading "ChiBBoQ y sus amigos")
+	'ChiBBoQ and friends' => 'ChiBBoQ y sus amigos', // the headings; elsewhere: "ChiBBoQ" in the header and footer menus
 	'News' => 'Noticias',
 	'Company' => 'Empresa',
 	'About BLT Global Brands' => 'Sobre BLT Global Brands',
 	'Our team' => 'Nuestro equipo',
-	'Careers' => 'Empleo', // shared: page renamed to "Empleo" (brief footer list says "Carreras")
+	'Careers' => 'Empleo', // page name and header menu; elsewhere: "Carreras" in the footer
 	'Contact' => 'Contacto',
 	'Franchise' => 'Franquicia',
 	'Franchise opportunity' => 'Oportunidad de franquicia',
 	'Markets' => 'Mercados',
-	'Real estate' => 'Real Estate', // shared: menu, footer and page title (footer list writes "Real estate")
+	'Real estate' => 'Real Estate', // page name and header menu; elsewhere: "Real estate" in the footer
 	'FAQ' => 'Preguntas frecuentes',
 	'Legal' => 'Legal',
 	'Privacy policy' => 'Política de privacidad',
@@ -48,13 +49,13 @@ return array(
 	'Franchise with us' => 'Franquíciate',
 	'Double-fried for real crunch, with sauces from Secret Sauce to Jasoman, and made for sharing. More than 3,500 restaurants worldwide since 1995. Now delivering in Europe.' => 'Auténtico pollo frito coreano con un crujido inconfundible y bañado en nuestras icónicas salsas. Pensado para compartir. Más de 3.500 restaurantes en el mundo desde 1995, y ahora directo a tu puerta en Europa.',
 	'Ranked 7th on Yelp&#039;s Fastest Growing Brands in the US, 2025.' => 'Posicionada 7.º puesto entre las marcas con mayor crecimiento en Yelp en Estados Unidos, 2025.',
-	'The food' => 'Nuestros productos', // eyebrow of the food section (home and Discover)
+	'The food' => 'Nuestros productos', // Discover; elsewhere: home keeps "La comida"
 	'Crispy outside, juicy inside, sauced your way.' => 'Crujiente por fuera, jugoso por dentro y a tu gusto.',
 	'Every piece is double-fried the Korean way, then tossed in one of our signature sauces. Sweet, garlicky or savoury, there&#039;s a favourite for every table.' => 'Preparamos cada pieza siguiendo la auténtica técnica de fritura coreana y la acompañamos con nuestras salsas exclusivas. ¿Eres más de dulce, picante o salado? Tenemos la combinación ideal para ti.',
 	'Combo meals' => 'Menús para compartir',
-	'Real Crispy Tenders' => 'Tiras de pollo crujientes', // shared: home card and Menu card (brief home: "Tiras de pollo")
-	'Real Korean Fried Chicken' => 'Real Korean Fried Chicken', // shared: home card and Menu card (brief: "… (boneless)" / "Piezas Real Korean Fried Chicken")
-	'Mega Party Bucket' => 'Cubo mega fiesta',
+	'Real Crispy Tenders' => 'Tiras de pollo crujientes', // Menu; elsewhere: "Tiras de pollo" on the home card
+	'Real Korean Fried Chicken' => 'Real Korean Fried Chicken', // elsewhere: "… (boneless)" on the home card, "Piezas Real Korean Fried Chicken" on the Menu card
+	'Mega Party Bucket' => 'Cubo mega fiesta', // Menu; elsewhere: the home card keeps "Mega Party Bucket"
 	'Signature sauces' => 'Salsas',
 	'See the full menu' => 'Consulta el menú completo',
 
@@ -129,8 +130,8 @@ return array(
 	'Operational support' => 'Apoyo operativo',
 	'Training' => 'Formación',
 	'at Chicken University' => 'en Chicken University',
-	'Supply chain' => 'Cadena de suministro', // shared: band "Cadena de Suministro", benefit "La cadena de suministro"
-	'Launch marketing' => 'Marketing de lanzamiento', // shared: benefit title; the band asked for "Campañas de Marketing"
+	'Supply chain' => 'La cadena de suministro', // benefit title; elsewhere: "Cadena de Suministro" in the moving band
+	'Launch marketing' => 'Marketing de lanzamiento', // benefit title; elsewhere: "Campañas de Marketing" in the moving band
 	'What you get as a bb.q partner' => 'Qué obtienes como franquiciado de bb.q',
 	'Thirty years of know-how behind every restaurant.' => 'Treinta años de experiencia y conocimiento que se reflejan en cada restaurante.',
 	'Complete site opening assistance, detailed operational manuals, quality audits (QCS), and dedicated ongoing guidance from our European operations team, from your very first location to your tenth and beyond.' => 'Asistencia durante la apertura de cada restaurante, manuales operativos detallados, auditorías de calidad (QCS) y acompañamiento continuo de nuestro equipo de operaciones.',
@@ -174,8 +175,8 @@ return array(
 	'personally' => 'personalmente',
 	'Ready to join the bb.q Chicken franchise network? Tell us who you are and where you&#039;d like to grow. Our expansion team reads every application.' => '¿Quieres formar parte de la red de franquicias de bb.q Chicken? Cuéntanos quién eres y en qué zona te gustaría desarrollar tu negocio. Nuestro equipo de expansión revisará personalmente cada solicitud.',
 	'Ready to join the bb.q Chicken franchise network? You&#039;ll stay on this page.' => '¿Quieres formar parte de la red de franquicias de bb.q Chicken? Seguirás en esta página.',
-	'What happens next' => '¿Cuáles son los siguientes pasos?', // shared: also the Real estate form (brief: "¿Qué sucede a continuación?")
-	'We reply within 5 working days.' => 'Recibirás una respuesta en un plazo de 5 días laborables.', // shared: also Real estate and Contact (brief RE: "Te respondemos …")
+	'What happens next' => '¿Cuáles son los siguientes pasos?', // application form; elsewhere: "¿Qué sucede a continuación?" in the Real estate form
+	'We reply within 5 working days.' => 'Recibirás una respuesta en un plazo de 5 días laborables.', // application and contact forms; elsewhere: "Te respondemos …" in the Real estate form
 	'We schedule an introductory meeting.' => 'Organizaremos una reunión informativa.',
 	'Together we look at your territory and the right site.' => 'Estudiaremos juntos el territorio y la ubicación.',
 	'How many restaurants do you plan to open? *' => '¿Cuántos restaurantes planeas abrir? *',
@@ -185,7 +186,7 @@ return array(
 	// 4. Real estate
 	'Got premises that suit bb.q?' => '¿Tienes un local adecuado para bb.q Chicken?',
 	'We&#039;re looking for busy, visible locations for bb.q restaurants across Europe. Landlords, agents and developers: tell us about your premises, and we&#039;ll tell you quickly whether it fits.' => 'Buscamos locales comerciales en zonas estratégicas y de gran visibilidad para seguir expandiendo nuestra red en toda Europa. Si eres propietario, agente inmobiliario o promotor, queremos conocer tus espacios. Cuéntanos las características y la ubicación de tu local.',
-	'Offer your premises' => 'Propuesta de local', // shared: hero button, form label and submit button (brief hero: "Envíanos tu propuesta de local")
+	'Offer your premises' => 'Propuesta de local', // form label and its button; elsewhere: "Envíanos tu propuesta de local" on the hero button
 	'Site criteria' => 'Criterios de ubicación',
 	'What we look for' => '¿Qué buscamos?',
 	'A starting point. Every site gets a proper look from our team.' => 'Estos son nuestros criterios iniciales de selección. Nuestro equipo estudia cada ubicación de forma individual para valorar su potencial.',
@@ -195,7 +196,6 @@ return array(
 	'High streets, transport hubs, shopping centres and retail parks in or near city centres.' => 'Ubicaciones en calles principales, centros de transporte, centros comerciales y parques comerciales, especialmente aquellos situados en el centro de las ciudades o en sus alrededores.',
 	'Footfall and visibility' => 'Visibilidad',
 	'Strong daytime and evening footfall, a visible frontage and room for signage.' => 'Buscamos ubicaciones con un elevado tránsito de personas tanto de día como de noche, buena visibilidad desde el exterior y una fachada que permita instalar rótulos y elementos de señalización de la marca.',
-	'Technical' => 'Requisitos técnicos', // shared: also a cookie type in the cookie policy
 	'Extraction possible, sufficient power supply and delivery access.' => 'Posibilidad de instalar un sistema de extracción de humos, suministro eléctrico suficiente y acceso adecuado para la recepción de mercancías.',
 	'Terms' => 'Condiciones',
 	'Leasehold preferred.' => 'Preferiblemente, buscamos locales en régimen de alquiler.',
@@ -259,7 +259,7 @@ return array(
 	// 7. Menu
 	'Golden, crispy and sauced your way.' => 'Crujiente por fuera, irresistible por dentro y con tu salsa favorita.',
 	'Our European menu is built around quick-service favourites: boneless, tenders, burgers, wraps and bowls, with a few Korean sides for the curious.' => 'Nuestra carta está llena de sabor y personalidad. Disfruta de nuestros tenders y boneless, preparados para combinar a la perfección con nuestras famosas salsas coreanas, o descubre otras opciones como hamburguesas, ensaladas, wraps y bowls. Una variedad de platos pensada para que siempre encuentres tu favorito.',
-	'Meals' => 'Productos',
+	'Meals' => 'Productos', // Menu; elsewhere: the home card keeps "Comidas"
 	'Meals and boxes' => 'Explora el menú',
 	'Felix&#039;s Choice' => 'Selección de Felix',
 	'3 or 6 Real Crispy Tenders with fries, a drink and a photo of Felix.' => '3 o 6 tiras de pollo crujiente acompañadas de patatas fritas y bebida. Además, ¡llévate de regalo una foto firmada de Felix!',

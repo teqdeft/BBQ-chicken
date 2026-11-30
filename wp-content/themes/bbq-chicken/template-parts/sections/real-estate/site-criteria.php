@@ -38,7 +38,7 @@ include __DIR__ . '/_shared.php';
     <details class="crit" name="criteria"<?php echo 0 === $i ? ' open' : ''; ?>>
       <summary class="crit__row">
         <span class="crit__icon" aria-hidden="true"><?php echo isset( $crit_icons[ $crit['icon'] ] ) ? $crit_icons[ $crit['icon'] ] : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVGs above ?></span>
-        <h3 class="crit__title"><?php bbq_e( $crit['title'] ); ?></h3>
+        <h3 class="crit__title"><?php echo bbq_place_text( 're-criteria', $crit['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h3>
         <span class="crit__toggle" aria-hidden="true"></span>
       </summary>
       <p class="crit__answer"><?php bbq_e( $crit['text'] ); ?></p>

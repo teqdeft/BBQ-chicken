@@ -14,7 +14,7 @@ include __DIR__ . '/_shared.php';
       <h2 class="h2" id="offer-title"><?php bbq_text( 'offer_title', 'Tell us about your premises', 'Heading' ); ?></h2>
       <p class="lead"><?php bbq_textarea( 'offer_lead', 'The basics are enough to start. Plans and photos help us answer faster.', 'Intro text' ); ?></p>
       <div class="info-box">
-        <p class="info-box__title"><?php bbq_text( 'info_title', 'What happens next', 'Info box: title' ); ?></p>
+        <p class="info-box__title"><?php echo bbq_place_text( 're-form', bbq_get( 'info_title', 'What happens next', 'Info box: title' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
         <?php
         $steps = bbq_rows(
             'info_steps',
@@ -33,9 +33,9 @@ include __DIR__ . '/_shared.php';
             if ( $step['link']['label'] ) :
                 // Text + link in one span, so the step's flex layout keeps them on one line.
                 ?>
-        <p class="info-box__step"><span><?php bbq_e( $step['text'] ); ?> <a<?php bbq_link_attrs( $step['link'] ); ?>><?php bbq_e( $step['link']['label'] ); ?></a></span></p>
+        <p class="info-box__step"><span><?php echo bbq_place_text( 're-form', $step['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <a<?php bbq_link_attrs( $step['link'] ); ?>><?php bbq_e( $step['link']['label'] ); ?></a></span></p>
             <?php else : ?>
-        <p class="info-box__step"><?php bbq_e( $step['text'] ); ?></p>
+        <p class="info-box__step"><?php echo bbq_place_text( 're-form', $step['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
             <?php
             endif;
         endforeach;

@@ -17,7 +17,7 @@ include __DIR__ . '/_shared.php';
     <?php $hero_cta = bbq_link( 'hero_cta', array( 'label' => 'Offer your premises', 'url' => '#offer' ), 'Button' ); ?>
     <?php if ( $hero_cta['label'] ) : ?>
     <div class="btn-row">
-      <a class="btn btn--cream"<?php bbq_link_attrs( $hero_cta ); ?>><?php bbq_e( $hero_cta['label'] ); ?> <span class="btn__chip"><?php bbq_icon( 'arrow' ); ?></span></a>
+      <a class="btn btn--cream"<?php bbq_link_attrs( $hero_cta ); ?>><?php echo bbq_place_text( 're-hero', $hero_cta['label'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span class="btn__chip"><?php bbq_icon( 'arrow' ); ?></span></a>
     </div>
     <?php endif; ?>
   </div>

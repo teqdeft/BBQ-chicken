@@ -11,7 +11,7 @@ include __DIR__ . '/_shared.php';
   <div class="cutout cutout--shadow cutout--fried"><?php bbq_image( 'food_cut_fried', 'cut-2pcs-fried.png', 'Cut-out image, top left', array( 'alt' => '', 'width' => 880, 'height' => 463, 'loading' => 'lazy' ) ); ?></div>
   <div class="cutout cutout--shadow cutout--sauce"><?php bbq_image( 'food_cut_sauce', 'cut-2pcs-secret-sauce.png', 'Cut-out image, top right', array( 'alt' => '', 'width' => 760, 'height' => 412, 'loading' => 'lazy' ) ); ?></div>
   <div class="food__head">
-    <span class="eyebrow"><?php bbq_text( 'food_eyebrow', 'The food', 'Label' ); ?></span>
+    <span class="eyebrow"><?php echo bbq_place_text( 'home-food', bbq_get( 'food_eyebrow', 'The food', 'Label' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
     <h2 class="h2" id="food-title"><?php bbq_text( 'food_title', 'Crispy outside, juicy inside, sauced your way.', 'Heading' ); ?></h2>
     <p class="lead"><?php bbq_textarea( 'food_lead', 'Every piece is double-fried the Korean way, then tossed in one of our signature sauces. Sweet, garlicky or savoury, there\'s a favourite for every table.', 'Intro text' ); ?></p>
   </div>
@@ -26,8 +26,8 @@ include __DIR__ . '/_shared.php';
           $style = isset( $food_styles[ $card['style'] ] ) ? $card['style'] : 'dark';
           ?>
       <article class="food-card food-card--<?php echo esc_attr( $style ); ?><?php echo $card['desktop_only'] ? ' food-card--desktop-only' : ''; ?>">
-        <div class="food-card__img"><?php bbq_img( $card['img'], array( 'alt' => $card['alt'], 'width' => 960, 'height' => 720, 'loading' => 'lazy' ) ); ?><?php if ( '' !== (string) $card['tag'] ) : ?><span class="food-card__tag"><?php bbq_e( $card['tag'] ); ?></span><?php endif; ?></div>
-        <div class="food-card__body"><h3 class="food-card__title"><?php bbq_e( $card['title'] ); ?></h3><p class="food-card__text"><?php bbq_e( $card['text'] ); ?></p></div>
+        <div class="food-card__img"><?php bbq_img( $card['img'], array( 'alt' => $card['alt'], 'width' => 960, 'height' => 720, 'loading' => 'lazy' ) ); ?><?php if ( '' !== (string) $card['tag'] ) : ?><span class="food-card__tag"><?php echo bbq_place_text( 'home-food', $card['tag'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php endif; ?></div>
+        <div class="food-card__body"><h3 class="food-card__title"><?php echo bbq_place_text( 'home-food', $card['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h3><p class="food-card__text"><?php bbq_e( $card['text'] ); ?></p></div>
       </article>
       <?php endforeach; ?>
     </div>

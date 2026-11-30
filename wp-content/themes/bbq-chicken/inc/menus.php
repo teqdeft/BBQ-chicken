@@ -201,7 +201,7 @@ function bbq_nav_primary() {
 			echo '<button class="main-nav__link" type="button" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '"' . $current . '>' . esc_html( $item['title'] ) . ' ' . bbq_icon_svg( 'chevdown' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			echo '<div class="dropdown" id="' . esc_attr( $id ) . '">';
 			foreach ( $item['children'] as $child ) {
-				echo '<a class="dropdown__link" href="' . esc_url( $child['url'] ) . '"' . bbq_menu_attrs( $child ) . '>' . esc_html( $child['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<a class="dropdown__link" href="' . esc_url( $child['url'] ) . '"' . bbq_menu_attrs( $child ) . '>' . bbq_place_text( 'menu', $child['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			}
 			echo '</div></div>';
 		} else {
@@ -220,7 +220,7 @@ function bbq_nav_mobile() {
 			echo '<button class="mobile-nav__link" type="button" aria-expanded="false">' . esc_html( $item['title'] ) . ' <span class="mobile-nav__mark" aria-hidden="true"></span></button>';
 			echo '<div class="mobile-nav__sub">';
 			foreach ( $item['children'] as $child ) {
-				echo '<a href="' . esc_url( $child['url'] ) . '"' . bbq_menu_attrs( $child ) . '>' . esc_html( $child['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<a href="' . esc_url( $child['url'] ) . '"' . bbq_menu_attrs( $child ) . '>' . bbq_place_text( 'menu', $child['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			}
 			echo '</div></div>';
 		} else {
@@ -243,7 +243,7 @@ function bbq_nav_footer() {
 			if ( in_array( 'data-cookie-settings', (array) $link['classes'], true ) && in_array( trim( (string) $link['url'] ), array( '', '#' ), true ) && function_exists( 'bbq_cookiebot_id' ) && '' === bbq_cookiebot_id() ) {
 				$link['url'] = bbq_url( 'slug:cookie-policy' );
 			}
-			echo '<a href="' . esc_url( $link['url'] ) . '"' . bbq_menu_attrs( $link ) . '>' . esc_html( $link['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<a href="' . esc_url( $link['url'] ) . '"' . bbq_menu_attrs( $link ) . '>' . bbq_place_text( 'footer', $link['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		echo '</div></div>';
 	}

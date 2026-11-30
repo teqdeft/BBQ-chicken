@@ -41,7 +41,7 @@ include __DIR__ . '/_shared.php';
     <p class="sauces__cta-text"><?php bbq_text( 'sauces_cta_text', 'Brushed on straight after frying, so the crunch survives.', 'Text next to the button' ); ?></p>
     <?php $sauces_cta = bbq_link( 'sauces_cta', array( 'label' => 'Order now', 'url' => 'page:home#find' ), 'Button' ); ?>
     <?php if ( $sauces_cta['label'] ) : ?>
-    <a class="btn btn--cream"<?php bbq_link_attrs( $sauces_cta ); ?>><?php bbq_e( $sauces_cta['label'] ); ?> <span class="btn__chip"><?php bbq_icon( 'arrow' ); ?></span></a>
+    <a class="btn btn--cream"<?php bbq_link_attrs( $sauces_cta ); ?>><?php echo bbq_place_text( 'menu-sauces', $sauces_cta['label'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span class="btn__chip"><?php bbq_icon( 'arrow' ); ?></span></a>
     <?php endif; ?>
   </div>
   <?php bbq_image( 'sauces_peek', 'chibboq-glasses.png', 'ChiBBoQ image', array( 'class' => 'sauces__peek', 'alt' => '', 'width' => 714, 'height' => 906, 'loading' => 'lazy' ) ); ?>

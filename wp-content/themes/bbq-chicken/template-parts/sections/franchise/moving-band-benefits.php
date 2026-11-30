@@ -23,7 +23,7 @@ foreach ( bbq_rows(
 	)
 ) as $item ) :
 	?>
-    <span class="marquee__item<?php echo $item['strong'] ? ' marquee__item--strong' : ''; ?>"><?php bbq_k( $item['text'] ); ?></span><?php bbq_icon( 'sparkle' ); ?>
+    <span class="marquee__item<?php echo $item['strong'] ? ' marquee__item--strong' : ''; ?>"><?php echo bbq_place_text( 'franchise-band', $item['text'], true ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php bbq_icon( 'sparkle' ); ?>
 
 <?php endforeach; ?>
   </div>

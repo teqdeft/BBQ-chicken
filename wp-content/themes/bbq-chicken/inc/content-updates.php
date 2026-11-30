@@ -23,6 +23,10 @@
  *   6  Footer credit: "Studio Ubique" links to studioubique.com.
  *   7  BLT's Spanish copy (brief of 30 Nov 2026): inc/translations-es.php as human-reviewed TranslatePress
  *      translations. Runs again on a later admin visit if TranslatePress or Spanish wasn't ready yet.
+ *   8  The Spanish copy again, corrected: where the brief wants another wording in one place (footer menu,
+ *      home food cards, Menu chicken card, franchise moving band, Real estate hero/criteria/form) the theme now
+ *      prints it there (inc/translations-es-places.php); the benefit title "La cadena de suministro"; the cookie
+ *      policy's "Technical" back to its own translation.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -890,7 +894,7 @@ function bbq_content_update_6() {
  * translation). Texts the dictionary doesn't have yet are added first. Returns the number saved, or false when
  * TranslatePress or the language isn't available.
  */
-function bbq_trp_save_translations( $pairs, $language ) {
+function bbq_trp_save_translations( $pairs, $language, $status = null ) {
 	global $wpdb;
 	if ( ! class_exists( 'TRP_Translate_Press' ) || ! $pairs ) {
 		return false;
@@ -936,7 +940,7 @@ function bbq_trp_save_translations( $pairs, $language ) {
 			'id'          => (int) $row->id,
 			'original'    => $row->original,
 			'translated'  => (string) $pairs[ $row->original ],
-			'status'      => $query->get_constant_human_reviewed(),
+			'status'      => null === $status ? $query->get_constant_human_reviewed() : (int) $status,
 			'block_type'  => (int) $row->block_type,
 			'original_id' => (int) $row->original_id,
 		);
@@ -956,10 +960,27 @@ function bbq_content_update_7() {
 	return array( 'Spanish: ' . $n . ' texts from BLT\'s copy brief (human-reviewed in TranslatePress).' );
 }
 
+/** 8 · The Spanish copy again with the corrections of 30 November 2026 (see the top of this file). */
+function bbq_content_update_8() {
+	global $wpdb;
+	$n = bbq_trp_save_translations( include BBQ_DIR . '/inc/translations-es.php', 'es_ES' );
+	if ( false === $n ) {
+		return false;
+	}
+	$log = array( 'Spanish: ' . $n . ' texts from BLT\'s copy brief, corrected.' );
+	// update 7 gave "Technical" the Real estate wording; the cookie policy uses it too: back to its machine translation
+	$table = TRP_Translate_Press::get_trp_instance()->get_component( 'query' )->get_table_name( 'es_ES' );
+	if ( 'Requisitos técnicos' === $wpdb->get_var( $wpdb->prepare( "SELECT translated FROM `$table` WHERE original = %s LIMIT 1", 'Technical' ) ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+		bbq_trp_save_translations( array( 'Technical' => 'Técnico' ), 'es_ES', 1 );
+		$log[] = 'Spanish: the cookie policy\'s "Technical" has its own translation again.';
+	}
+	return $log;
+}
+
 /** Run the updates this site has not had yet. An update that returns false is tried again on the next visit. */
 function bbq_content_updates() {
 	$done    = (int) get_option( 'bbq_content_version', 0 );
-	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4', 5 => 'bbq_content_update_5', 6 => 'bbq_content_update_6', 7 => 'bbq_content_update_7' );
+	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4', 5 => 'bbq_content_update_5', 6 => 'bbq_content_update_6', 7 => 'bbq_content_update_7', 8 => 'bbq_content_update_8' );
 	$log     = array();
 	foreach ( $updates as $version => $fn ) {
 		if ( $version <= $done ) {
@@ -982,7 +1003,23 @@ add_action(
 		if ( ! current_user_can( 'edit_posts' ) || ! bbq_acf_ready() || ! bbq_acf_migrated() ) {
 			return;
 		}
-		bbq_content_updates();
+		$log = bbq_content_updates();
+		if ( $log ) {
+			set_transient( 'bbq_content_update_log', $log, DAY_IN_SECONDS );
+		}
 	},
 	20
+);
+
+/* Once, after updates ran: what they changed (Dashboard notice for whoever opened the admin). */
+add_action(
+	'admin_notices',
+	function () {
+		$log = get_transient( 'bbq_content_update_log' );
+		if ( ! $log || ! current_user_can( 'edit_posts' ) ) {
+			return;
+		}
+		delete_transient( 'bbq_content_update_log' );
+		echo '<div class="notice notice-success is-dismissible"><p><strong>bb.q theme updates applied:</strong></p><ul style="list-style:disc;padding-left:20px"><li>' . implode( '</li><li>', array_map( 'esc_html', (array) $log ) ) . '</li></ul></div>';
+	}
 );

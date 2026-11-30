@@ -23,7 +23,7 @@ include __DIR__ . '/_shared.php';
           ?>
       <article class="format-card format-card--<?php echo esc_attr( $card['style'] ? $card['style'] : 'dark' ); ?>">
         <div class="format-card__img"><?php bbq_img( $card['img'], array( 'alt' => $card['alt'], 'width' => $dims[0], 'height' => $dims[1], 'loading' => 'lazy' ) ); ?></div>
-        <h3 class="format-card__title"><?php bbq_e( $card['title'] ); ?></h3>
+        <h3 class="format-card__title"><?php echo bbq_place_text( 'menu-chicken', $card['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h3>
         <p class="format-card__text"><?php bbq_e( $card['text'] ); ?></p>
       </article>
       <?php endforeach; ?>
