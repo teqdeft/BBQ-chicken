@@ -30,6 +30,8 @@
  *   9  BLT's review of the Spanish site (4 Dec 2026): ten Spanish texts (inc/translations-es.php, last group), and
  *      no more Just Eat in Spain: removed from the order menu's platforms and the home page's ordering links,
  *      their notes and the Madrid opening article.
+ *  10  Careers: the three head-office roles from BLT's "New Positions needed" (Development Manager Iberia,
+ *      Design & Construction Lead, Franchise Development Lead) after the vacancies already on the page.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -1102,10 +1104,46 @@ function bbq_content_update_9() {
 	return $log;
 }
 
+/** 10 · Careers: BLT's three head-office roles (December 2026) after the vacancies already on the page. */
+function bbq_content_update_10() {
+	$page = bbq_find_page( 'careers' );
+	$i    = $page ? bbq_section_index( $page->ID, 'careers_open_positions' ) : false;
+	if ( false === $i ) {
+		return array();
+	}
+	$rows = 'sections_' . $i . '_vacancies';
+	if ( ! metadata_exists( 'post', $page->ID, $rows ) ) {
+		return array(); // the section shows its defaults, which have the roles
+	}
+	$count  = (int) get_post_meta( $page->ID, $rows, true );
+	$titles = array();
+	for ( $r = 0; $r < $count; $r++ ) {
+		$titles[] = trim( (string) get_post_meta( $page->ID, $rows . '_' . $r . '_title', true ) );
+	}
+	$added = array();
+	foreach ( bbq_careers_head_office_roles() as $role ) { // inc/parts/careers.php
+		if ( in_array( $role['title'], $titles, true ) ) {
+			continue;
+		}
+		$r = $count + count( $added );
+		foreach ( array( 'title', 'lang', 'meta', 'reports', 'purpose', 'duties', 'profile', 'measures', 'area', 'link' ) as $sub ) {
+			$value = 'link' === $sub ? array( 'title' => $role['link']['label'], 'url' => $role['link']['url'], 'target' => '' ) : (string) $role[ $sub ];
+			update_post_meta( $page->ID, $rows . '_' . $r . '_' . $sub, wp_slash( $value ) );
+			update_post_meta( $page->ID, '_' . $rows . '_' . $r . '_' . $sub, 'field_careers_open_positions_vacancies__' . $sub );
+		}
+		$added[] = $role['title'];
+	}
+	if ( ! $added ) {
+		return array();
+	}
+	update_post_meta( $page->ID, $rows, $count + count( $added ) );
+	return array( 'Careers: ' . implode( ', ', $added ) . ' added to the vacancies.' );
+}
+
 /** Run the updates this site has not had yet. An update that returns false is tried again on the next visit. */
 function bbq_content_updates() {
 	$done    = (int) get_option( 'bbq_content_version', 0 );
-	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4', 5 => 'bbq_content_update_5', 6 => 'bbq_content_update_6', 7 => 'bbq_content_update_7', 8 => 'bbq_content_update_8', 9 => 'bbq_content_update_9' );
+	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4', 5 => 'bbq_content_update_5', 6 => 'bbq_content_update_6', 7 => 'bbq_content_update_7', 8 => 'bbq_content_update_8', 9 => 'bbq_content_update_9', 10 => 'bbq_content_update_10' );
 	$log     = array();
 	foreach ( $updates as $version => $fn ) {
 		if ( $version <= $done ) {

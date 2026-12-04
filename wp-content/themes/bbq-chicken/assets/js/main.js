@@ -424,4 +424,20 @@
     var a = e.target.closest('a[href="#"]');
     if (a) e.preventDefault();
   });
+
+  /* ---------- Careers: "Apply for this role" fills in the role and area in the open application form ---------- */
+  doc.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('[data-apply-role]');
+    if (!link) return;
+    var form = doc.querySelector('#open-application form');
+    if (!form) return;
+    var note = form.querySelector('[name="note"]');
+    if (note && !note.value.trim()) note.value = link.getAttribute('data-apply-role');
+    var area = link.getAttribute('data-apply-area');
+    if (area) {
+      form.querySelectorAll('input[name="area"]').forEach(function (radio) {
+        if (radio.value === area) radio.checked = true;
+      });
+    }
+  });
 })();

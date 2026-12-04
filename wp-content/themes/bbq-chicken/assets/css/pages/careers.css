@@ -77,6 +77,46 @@
   text-underline-offset: 3px;
 }
 .vacancy__link:hover { text-decoration: underline; }
+
+/* A vacancy with details: the card opens in place ("View role" turns its chevron) */
+.vacancy--details { display: block; padding: 0; }
+.vacancy__more { interpolate-size: allow-keywords; }
+.vacancy__head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start;
+  padding: 28px 32px;
+  cursor: pointer; list-style: none;
+  border-radius: 12px;
+}
+.vacancy__head::-webkit-details-marker { display: none; }
+.vacancy__head::marker { content: ""; }
+.vacancy__head:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.vacancy__head .vacancy__title { grid-column: 1; }
+.vacancy__head .vacancy__meta { grid-column: 1; }
+.vacancy__toggle { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 8px; }
+.vacancy__head:hover .vacancy__toggle { text-decoration: underline; }
+.vacancy__chev {
+  width: 8px; height: 8px; margin-top: -3px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+.vacancy__more[open] .vacancy__chev { margin-top: 3px; transform: rotate(-135deg); }
+.vacancy__body {
+  padding: 0 32px 32px;
+  font-size: 16px; line-height: 1.55; letter-spacing: -0.001em; color: var(--char);
+}
+.vacancy__body > * + * { margin-top: 10px; }
+.vacancy__body p { color: rgba(34, 30, 31, .8); }
+.vacancy__reports { padding-top: 20px; border-top: 1px solid rgba(34, 30, 31, .1); }
+.vacancy__reports strong { margin-right: 6px; color: var(--char); }
+.vacancy__h { margin-top: 24px !important; font-size: 13px; font-weight: 700; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; color: var(--red-text); }
+.vacancy__duties { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.vacancy__duties li { position: relative; padding-left: 20px; color: rgba(34, 30, 31, .8); }
+.vacancy__duties li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.vacancy__body .btn-row { margin-top: 28px; }
+@media (prefers-reduced-motion: reduce) {
+  .vacancy__chev { transition: none; }
+}
 .empty-state {
   width: 100%; max-width: 900px;
   display: grid; gap: 12px;
@@ -188,6 +228,11 @@
   .vacancy { flex-direction: column; align-items: stretch; gap: 12px; padding: 20px; }
   .vacancy__title { font-size: 20px; line-height: 1.25; letter-spacing: -0.005em; }
   .vacancy__link { line-height: 1.25; letter-spacing: -0.005em; }
+  .vacancy--details { padding: 0; }
+  .vacancy__head { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+  .vacancy__toggle { grid-column: 1; grid-row: auto; margin-top: 6px; }
+  .vacancy__body { padding: 0 20px 24px; font-size: 15px; }
+  .vacancy__body .btn-row { margin-top: 22px; }
   .empty-state { gap: 10px; padding: 28px 24px; border-radius: 8px; text-align: left; }
   .empty-state__title { font-size: 22px; line-height: 1.25; letter-spacing: -0.005em; }
 
