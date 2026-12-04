@@ -11,7 +11,7 @@ include __DIR__ . '/_shared.php';
   <?php $mascot_img = bbq_get( 'mascot_img', 'chibboq-sitting-cutout.png', 'Image', 'image' ); ?>
   <div class="mascot__img"><?php bbq_img( $mascot_img, array( 'alt' => bbq_get( 'mascot_img_alt', 'ChiBBoQ, the bb.q mascot, sitting', 'Image description (alt text)' ), 'width' => 582, 'height' => 991, 'loading' => 'lazy' ) ); ?></div>
   <div class="mascot__text">
-    <span class="eyebrow eyebrow--dark"><?php bbq_text( 'mascot_eyebrow', 'For the whole family', 'Label' ); ?></span>
+    <span class="eyebrow eyebrow--dark"><?php echo bbq_place_text( 'chibboq-section', bbq_get( 'mascot_eyebrow', 'For the whole family', 'Label' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
     <?php $htag = bbq_section_heading_tag(); ?>
     <<?php echo $htag; // phpcs:ignore WordPress.Security.EscapeOutput -- h1 or h2 ?> class="h2" id="mascot-title"><?php bbq_text( 'mascot_title', 'ChiBBoQ and friends', 'Heading' ); ?></<?php echo $htag; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
     <p><?php bbq_textarea( 'mascot_text', 'ChiBBoQ, Ollie and Chiky are the softest residents of Genesis Village. They live on our boxes and bags, pop up in restaurants now and then, and keep the youngest guests busy while the grown-ups finish the tenders.', 'Text' ); ?></p>

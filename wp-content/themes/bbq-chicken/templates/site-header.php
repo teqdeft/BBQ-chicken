@@ -37,7 +37,6 @@ $apply = bbq_link( 'header_apply', array( 'label' => 'Submit your application', 
               array(
                   array( 'name' => 'Glovo', 'url' => 'https://glovo.go.link/open?link_type=store&store_id=617208&adjust_t=s321jkn' ),
                   array( 'name' => 'Uber Eats', 'url' => 'https://www.ubereats.com/store-browse-uuid/7a2ca0a0-0ec2-5a74-997a-08690eed5876?diningMode=DELIVERY' ),
-                  array( 'name' => 'Just Eat', 'url' => 'https://www.just-eat.es/restaurants-bbq-chicken-madrid/menu' ),
                   array( 'name' => 'Deliveroo', 'url' => '' ),
               )
           );
@@ -52,7 +51,7 @@ $apply = bbq_link( 'header_apply', array( 'label' => 'Submit your application', 
         <div class="dropdown__divider"></div>
         <?php $find = bbq_link( 'order_find', array( 'label' => 'Find a restaurant (map) →', 'url' => 'page:home#find' ), 'Order menu: find a restaurant link' ); ?>
         <a class="dropdown__find"<?php bbq_link_attrs( $find ); ?>><?php bbq_e( $find['label'] ); ?></a>
-        <p class="dropdown__note"><?php bbq_text( 'order_note', 'Spain: Glovo, Uber Eats, Just Eat. UK: Uber Eats, Just Eat, Deliveroo.', 'Order menu: note' ); ?></p>
+        <p class="dropdown__note"><?php bbq_text( 'order_note', 'Spain: Glovo, Uber Eats. UK: Uber Eats, Just Eat, Deliveroo.', 'Order menu: note' ); ?></p>
       </div>
     </div>
     <a class="btn btn--cream"<?php bbq_link_attrs( $apply ); ?>><?php bbq_e( $apply['label'] ); ?> <span class="btn__chip"><?php bbq_icon( 'arrow' ); ?></span></a>

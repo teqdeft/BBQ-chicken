@@ -37,12 +37,15 @@ include __DIR__ . '/_shared.php';
       <button class="row-nav__arrow" type="button" aria-label="Next" data-slider-next><?php bbq_icon( 'right' ); ?></button>
     </div>
   </div>
-  <div class="sauces__cta">
-    <p class="sauces__cta-text"><?php bbq_text( 'sauces_cta_text', 'Brushed on straight after frying, so the crunch survives.', 'Text next to the button' ); ?></p>
-    <?php $sauces_cta = bbq_link( 'sauces_cta', array( 'label' => 'Order now', 'url' => 'page:home#find' ), 'Button' ); ?>
-    <?php if ( $sauces_cta['label'] ) : ?>
-    <a class="btn btn--cream"<?php bbq_link_attrs( $sauces_cta ); ?>><?php echo bbq_place_text( 'menu-sauces', $sauces_cta['label'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span class="btn__chip"><?php bbq_icon( 'arrow' ); ?></span></a>
-    <?php endif; ?>
+  <div class="sauces__end">
+    <div class="sauces__cta">
+      <p class="sauces__cta-text"><?php bbq_text( 'sauces_cta_text', 'Brushed on straight after frying, so the crunch survives.', 'Text next to the button' ); ?></p>
+      <?php $sauces_cta = bbq_link( 'sauces_cta', array( 'label' => 'Order now', 'url' => 'page:home#find' ), 'Button' ); ?>
+      <?php if ( $sauces_cta['label'] ) : ?>
+      <a class="btn btn--cream"<?php bbq_link_attrs( $sauces_cta ); ?>><?php echo bbq_place_text( 'menu-sauces', $sauces_cta['label'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span class="btn__chip"><?php bbq_icon( 'arrow' ); ?></span></a>
+      <?php endif; ?>
+    </div>
+    <?php // ChiBBoQ is placed against the dark bar (menu.css), so it stays beside it whatever the length of the text ?>
+    <?php bbq_image( 'sauces_peek', 'chibboq-glasses.png', 'ChiBBoQ image', array( 'class' => 'sauces__peek', 'alt' => '', 'width' => 714, 'height' => 906, 'loading' => 'lazy' ) ); ?>
   </div>
-  <?php bbq_image( 'sauces_peek', 'chibboq-glasses.png', 'ChiBBoQ image', array( 'class' => 'sauces__peek', 'alt' => '', 'width' => 714, 'height' => 906, 'loading' => 'lazy' ) ); ?>
 </section>

@@ -27,6 +27,9 @@
  *      home food cards, Menu chicken card, franchise moving band, Real estate hero/criteria/form) the theme now
  *      prints it there (inc/translations-es-places.php); the benefit title "La cadena de suministro"; the cookie
  *      policy's "Technical" back to its own translation.
+ *   9  BLT's review of the Spanish site (4 Dec 2026): ten Spanish texts (inc/translations-es.php, last group), and
+ *      no more Just Eat in Spain: removed from the order menu's platforms and the home page's ordering links,
+ *      their notes and the Madrid opening article.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -977,10 +980,132 @@ function bbq_content_update_8() {
 	return $log;
 }
 
+/** The rows of a stored repeater without the ordering link to Just Eat ($link_of: the link URL of a row). */
+function bbq_without_just_eat( $rows, $link_of ) {
+	return array_values(
+		array_filter(
+			(array) $rows,
+			function ( $row ) use ( $link_of ) {
+				return false === stripos( (string) $link_of( $row ), 'just-eat.' );
+			}
+		)
+	);
+}
+
+/** 9 · BLT's review of the Spanish site (4 December 2026, see the top of this file). */
+function bbq_content_update_9() {
+	$log = array();
+
+	// Spanish: only the texts this review changed (so nothing edited in TranslatePress since is overwritten)
+	$all   = (array) include BBQ_DIR . '/inc/translations-es.php';
+	$texts = array_intersect_key(
+		$all,
+		array_flip(
+			array(
+				'Crispy chicken strips in 3, 6 or 12 pieces, easy to share and easier to eat on the go.',
+				'Hungry already?',
+				'Order from our first kitchens in Madrid, or find the bb.q nearest to you.',
+				'Order bb.q from a kitchen near you, or find your nearest restaurant.',
+				'Follow ChiBBoQ',
+				'Catch ChiBBoQ online',
+				'New drawings, short videos and surprise visits from Genesis Village. Follow ChiBBoQ on Instagram, and dance along with bb.q Chicken USA on TikTok.',
+				'Want to bring bb.q to your city?',
+				'We&#039;re looking for experienced operators right across Europe. Tell us who you are and where you&#039;d like to grow.',
+				'Spain: Glovo, Uber Eats. UK: Uber Eats, Just Eat, Deliveroo.',
+			)
+		)
+	);
+	$n = bbq_trp_save_translations( $texts, 'es_ES' );
+	if ( false === $n ) {
+		return false; // TranslatePress or Spanish not ready: try again on a later visit
+	}
+	$log[] = 'Spanish: ' . $n . ' texts from BLT\'s review of 4 December.';
+
+	// No more Just Eat in Spain: the order menu (Website settings) and the home page's ordering links
+	$old_note = 'Spain: Glovo, Uber Eats, Just Eat. UK: Uber Eats, Just Eat, Deliveroo.';
+	$new_note = 'Spain: Glovo, Uber Eats. UK: Uber Eats, Just Eat, Deliveroo.';
+	$n        = 0;
+	$count    = (int) get_option( 'options_platforms', 0 );
+	if ( $count > 0 ) {
+		$rows = array();
+		for ( $i = 0; $i < $count; $i++ ) {
+			$rows[] = array(
+				'field_site_platforms__name' => (string) get_option( 'options_platforms_' . $i . '_name', '' ),
+				'field_site_platforms__url'  => (string) get_option( 'options_platforms_' . $i . '_url', '' ),
+			);
+		}
+		$kept = bbq_without_just_eat(
+			$rows,
+			function ( $row ) {
+				return $row['field_site_platforms__url'];
+			}
+		);
+		if ( count( $kept ) < count( $rows ) ) {
+			update_field( 'field_site_platforms', $kept, 'option' );
+			$n++;
+		}
+	}
+	$n += bbq_option_swap( 'order_note', $old_note, $new_note );
+	$home = (int) get_option( 'page_on_front' );
+	$i    = $home ? bbq_section_index( $home, 'home_find_bb_q_near_you' ) : false;
+	if ( false !== $i ) {
+		$prefix = 'sections_' . $i . '_';
+		$count  = (int) get_post_meta( $home, $prefix . 'platforms', true );
+		$rows   = array();
+		for ( $r = 0; $r < $count; $r++ ) {
+			$rows[] = array( 'field_home_find_bb_q_near_you_platforms__link' => get_post_meta( $home, $prefix . 'platforms_' . $r . '_link', true ) );
+		}
+		$kept = bbq_without_just_eat(
+			$rows,
+			function ( $row ) {
+				$link = $row['field_home_find_bb_q_near_you_platforms__link'];
+				return is_array( $link ) && isset( $link['url'] ) ? $link['url'] : '';
+			}
+		);
+		if ( $count > 0 && count( $kept ) < count( $rows ) ) {
+			// rewrite the rows in place (by meta key), so the other sections' fields are left exactly as they are
+			for ( $r = 0; $r < $count; $r++ ) {
+				delete_post_meta( $home, $prefix . 'platforms_' . $r . '_link' );
+				delete_post_meta( $home, '_' . $prefix . 'platforms_' . $r . '_link' );
+			}
+			foreach ( $kept as $r => $row ) {
+				update_post_meta( $home, $prefix . 'platforms_' . $r . '_link', $row['field_home_find_bb_q_near_you_platforms__link'] );
+				update_post_meta( $home, '_' . $prefix . 'platforms_' . $r . '_link', 'field_home_find_bb_q_near_you_platforms__link' );
+			}
+			update_post_meta( $home, $prefix . 'platforms', count( $kept ) );
+			$n++;
+		}
+		$n += bbq_meta_swap( $home, $prefix . 'find_note', $old_note, $new_note );
+	}
+	if ( $n ) {
+		$log[] = 'Ordering links: Just Eat removed for Spain (' . $n . ').';
+	}
+
+	// The Madrid opening article: order through Uber Eats or Glovo
+	$post = get_page_by_path( 'madrid-openings', OBJECT, 'post' );
+	if ( $post ) {
+		$from = 'Order through Uber Eats, Glovo or Just Eat.';
+		$to   = 'Order through Uber Eats or Glovo.';
+		if ( false !== strpos( $post->post_content, $from ) || false !== strpos( $post->post_excerpt, $from ) ) {
+			wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $post->ID,
+						'post_content' => str_replace( $from, $to, $post->post_content ),
+						'post_excerpt' => str_replace( $from, $to, $post->post_excerpt ),
+					)
+				)
+			);
+			$log[] = 'News, Madrid openings: Just Eat removed.';
+		}
+	}
+	return $log;
+}
+
 /** Run the updates this site has not had yet. An update that returns false is tried again on the next visit. */
 function bbq_content_updates() {
 	$done    = (int) get_option( 'bbq_content_version', 0 );
-	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4', 5 => 'bbq_content_update_5', 6 => 'bbq_content_update_6', 7 => 'bbq_content_update_7', 8 => 'bbq_content_update_8' );
+	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4', 5 => 'bbq_content_update_5', 6 => 'bbq_content_update_6', 7 => 'bbq_content_update_7', 8 => 'bbq_content_update_8', 9 => 'bbq_content_update_9' );
 	$log     = array();
 	foreach ( $updates as $version => $fn ) {
 		if ( $version <= $done ) {

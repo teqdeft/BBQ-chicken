@@ -58,10 +58,7 @@ include __DIR__ . '/_shared.php';
       </details>
       <?php endforeach; ?>
     </div>
-    <?php $faq_note = bbq_get( 'faq_note', 'Maximum nine questions. All franchise questions stay on this page (SEO).', 'Note below the questions (desktop only)' ); ?>
-    <?php if ( '' !== trim( $faq_note ) ) : ?>
-    <p class="faq__note only-desktop"><?php bbq_e( $faq_note ); ?></p>
-    <?php endif; ?>
+    <?php bbq_note( 'faq_note', 'Keep at most nine questions: all franchise questions stay on this page (SEO).', 'Note for editors' ); ?>
   </div>
 
   <?php

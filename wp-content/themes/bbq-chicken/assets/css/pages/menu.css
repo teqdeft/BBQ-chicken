@@ -104,9 +104,12 @@
 .sauces__cta-text { font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
 .sauces__cta .btn { flex: none; }
 .sauces__cta .btn:hover { box-shadow: none; }
-/* 164×208 at 1680, 141×178 at 1440; its top stays 70px above the mid-page CTA */
+/* The dark bar and ChiBBoQ: the wrapper is as wide as the bar, so ChiBBoQ (164×208 at 1680, 141×178 at 1440)
+   stands right next to the bar's end whatever the length of its text (longer in Spanish). Room is kept on both
+   sides so the bar stays centred and ChiBBoQ inside the page. */
+.sauces__end { position: relative; max-width: calc(100% - 340px); }
 .sauces__peek {
-  position: absolute; left: calc(50% + clamp(425px, calc(20vw + 137px), 473px)); bottom: clamp(46px, calc(250px - 12.154vw), 76px);
+  position: absolute; left: calc(100% - 4px); bottom: -2px;
   width: clamp(141px, calc(9.583vw + 3px), 164px); height: auto; aspect-ratio: 164 / 208; object-fit: contain;
   filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .18));
   pointer-events: none;
@@ -188,8 +191,9 @@
   .side-card__text { font-size: 15px; line-height: 23px; }
 
   .sauce-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* ChiBBoQ peeks over the top of the eighth sauce card, as in the tablet frames */
-  .sauces__peek { left: calc(100% - 295px); bottom: 903px; width: 141px; }
+  /* ChiBBoQ stands on the right end of the dark bar (no room beside it at this width) */
+  .sauces__end { max-width: 100%; }
+  .sauces__peek { left: auto; right: 24px; bottom: calc(100% - 14px); width: 141px; }
 
   .drink-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -212,7 +216,6 @@
   .format-card:not(.format-card--photo) .format-card__title { font-size: 26px; }
 
   .side-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sauces__peek { bottom: 909px; }
 
   .page-menu .closing .cutout--fried { top: 368px; }
 }
@@ -285,6 +288,8 @@
   .sauces__cta { flex-direction: column; align-items: stretch; gap: 14px; margin-right: 20px; padding: 20px; border-radius: var(--radius-img); }
   .sauces__cta-text { font-size: 22px; line-height: 1.15; }
   .sauces__cta .btn { justify-content: space-between; }
+  /* phones: ChiBBoQ under the dark bar, as before */
+  .sauces__end { max-width: none; display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
   .sauces__peek {
     position: static; transform: none;
     align-self: center; margin-left: -20px;

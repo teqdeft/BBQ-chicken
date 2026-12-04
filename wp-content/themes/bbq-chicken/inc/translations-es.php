@@ -101,7 +101,7 @@ return array(
 	'Ready to bring bb.q to your market?' => '¿Preparado para llevar bb.q Chicken a tu mercado?',
 	'Tell us who you are and where you&#039;d like to grow. It takes two minutes. Our European team reads every enquiry and gets back to you personally.' => 'Cuéntanos quién eres y en qué mercado te gustaría desarrollar bb.q Chicken. Nuestro equipo europeo revisará personalmente tu solicitud y se pondrá en contacto contigo.',
 	'Hungry?' => '¿Tienes hambre?',
-	'Order bb.q from a kitchen near you, or find your nearest restaurant.' => 'Haz tu pedido en una de nuestras cocinas cercanas o descubre tu restaurante más próximo.',
+	'Order bb.q from a kitchen near you, or find your nearest restaurant.' => 'Haz tu pedido a una de nuestras cocinas o descubre tu restaurante más cercano.', // BLT, 4 Dec
 
 	// 3. Franchise page
 	'Bring bb.q Chicken to your market.' => 'Lleva el auténtico sabor de bb.q Chicken a tu mercado.',
@@ -337,4 +337,15 @@ return array(
 	'CEO and Partner' => 'Director Ejecutivo',
 	'Staff Accountant' => 'Contabilidad',
 	'Procurement' => 'Compras',
+
+	// BLT's review of the Spanish site (4 December 2026)
+	'Crispy chicken strips in 3, 6 or 12 pieces, easy to share and easier to eat on the go.' => 'Tiras de pollo crujientes al estilo original. Elige entre 3, 6 o 12 piezas y acompáñalas con 1, 2 o 4 salsas.', // home food card
+	'Hungry already?' => '¿Tienes hambre?', // Menu, closing box
+	'Order from our first kitchens in Madrid, or find the bb.q nearest to you.' => 'Encuentra tu restaurante más cercano y pide bb.q Chicken.',
+	'Follow ChiBBoQ' => 'Para toda la familia', // ChiBBoQ page, social section label
+	'Catch ChiBBoQ online' => 'ChiBBoQ por el mundo',
+	'New drawings, short videos and surprise visits from Genesis Village. Follow ChiBBoQ on Instagram, and dance along with bb.q Chicken USA on TikTok.' => 'Sigue a ChiBBoQ en Instagram y TikTok y acompáñalo en sus aventuras.',
+	'Want to bring bb.q to your city?' => '¿Quieres llevar bb.q Chicken a tu ciudad?', // closing box (Discover, ChiBBoQ, Markets)
+	'We&#039;re looking for experienced operators right across Europe. Tell us who you are and where you&#039;d like to grow.' => 'Estamos buscando operadores experimentados en toda Europa.',
+	'Spain: Glovo, Uber Eats. UK: Uber Eats, Just Eat, Deliveroo.' => 'España: Glovo, Uber Eats. Reino Unido: Uber Eats, Just Eat, Deliveroo.', // no more Just Eat in Spain
 );

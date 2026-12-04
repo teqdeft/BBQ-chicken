@@ -29,7 +29,6 @@ include __DIR__ . '/_shared.php';
           array(
               array( 'link' => array( 'label' => 'Glovo', 'url' => 'https://glovo.go.link/open?link_type=store&store_id=617208&adjust_t=s321jkn', 'new_tab' => true ) ),
               array( 'link' => array( 'label' => 'Uber Eats', 'url' => 'https://www.ubereats.com/store-browse-uuid/7a2ca0a0-0ec2-5a74-997a-08690eed5876?diningMode=DELIVERY', 'new_tab' => true ) ),
-              array( 'link' => array( 'label' => 'Just Eat', 'url' => 'https://www.just-eat.es/restaurants-bbq-chicken-madrid/menu', 'new_tab' => true ) ),
               array( 'link' => array( 'label' => 'Deliveroo', 'url' => '', 'new_tab' => true ) ),
           )
       );
@@ -41,7 +40,7 @@ include __DIR__ . '/_shared.php';
       <a class="platform"<?php bbq_link_attrs( $platform['link'] ); ?>><?php bbq_e( $platform['link']['label'] ); ?> <span aria-hidden="true">↗</span></a>
       <?php endforeach; ?>
     </div>
-    <?php $note = bbq_get( 'find_note', 'Spain: Glovo, Uber Eats, Just Eat. UK: Uber Eats, Just Eat, Deliveroo.', 'Note under the links (desktop only, empty = hidden)', 'textarea' ); ?>
+    <?php $note = bbq_get( 'find_note', 'Spain: Glovo, Uber Eats. UK: Uber Eats, Just Eat, Deliveroo.', 'Note under the links (desktop only, empty = hidden)', 'textarea' ); ?>
     <?php if ( '' !== trim( (string) $note ) ) : ?>
     <p class="find__note only-desktop"><?php bbq_e( $note ); ?></p>
     <?php endif; ?>

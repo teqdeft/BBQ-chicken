@@ -19,6 +19,15 @@ return array(
 		'Careers'             => 'Carreras',
 		'Real estate'         => 'Real estate',
 	),
+	// Discover and ChiBBoQ page, ChiBBoQ section label (BLT, 4 Dec; the home page's ChiBBoQ section and the social
+	// section's label stay "Para toda la familia")
+	'chibboq-section' => array(
+		'For the whole family' => 'ChiBBoQ y sus amigos',
+	),
+	// Markets section (home and Markets page), the button that opens the world map (BLT, 4 Dec)
+	'markets'        => array(
+		'Where is bb.q Chicken?' => 'Consulta los mercados europeos',
+	),
 	// Home, food section: only the four product labels the brief lists change; the rest stays as it was
 	'home-food'      => array(
 		'The food'                  => 'La comida',
