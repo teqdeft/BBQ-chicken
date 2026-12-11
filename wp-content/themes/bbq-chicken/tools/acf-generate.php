@@ -37,6 +37,9 @@ $acf_field = function ( $prefix, $f ) use ( &$acf_field, &$keys_seen ) {
 			$out += array( 'type' => 'textarea', 'default_value' => (string) $f['default'], 'rows' => 3, 'new_lines' => '' );
 			$help = trim( $help . ' Simple formatting allowed: bold, italic, line breaks and links (HTML).' ); // ACF prints help text as HTML: no tags here
 			break;
+		case 'wysiwyg':
+			$out += array( 'type' => 'wysiwyg', 'default_value' => (string) $f['default'], 'tabs' => 'all', 'toolbar' => 'full', 'media_upload' => 0, 'delay' => 1 );
+			break;
 		case 'image':
 			$out += array( 'type' => 'image', 'return_format' => 'id', 'preview_size' => 'medium', 'library' => 'all' );
 			$help = trim( $help . ' Empty = the design\'s image.' );

@@ -20,6 +20,18 @@ function bbq_cookiebot_id() {
 	return preg_match( '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $id ) ? strtolower( $id ) : '';
 }
 
+/** The page's language for Cookiebot's banner and list of cookies (data-culture): "es" on the Spanish site, '' = Cookiebot's default. */
+function bbq_cookiebot_culture() {
+	global $TRP_LANGUAGE; // phpcs:ignore WordPress.NamingConventions.ValidVariableName
+	return bbq_is_default_language() ? '' : strtolower( substr( (string) $TRP_LANGUAGE, 0, 2 ) ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName
+}
+
+/** data-culture="…" for Cookiebot's scripts, or ''. */
+function bbq_cookiebot_culture_attr() {
+	$culture = bbq_cookiebot_culture();
+	return '' !== $culture ? ' data-culture="' . esc_attr( $culture ) . '"' : '';
+}
+
 add_action(
 	'wp_head',
 	function () {
@@ -43,7 +55,7 @@ add_action(
   });
   gtag('set', 'ads_data_redaction', true);
 </script>
-<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="<?php echo esc_attr( $cbid ); ?>" data-blockingmode="auto" type="text/javascript"></script>
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="<?php echo esc_attr( $cbid ); ?>" data-blockingmode="auto"<?php echo bbq_cookiebot_culture_attr(); // phpcs:ignore WordPress.Security.EscapeOutput ?> type="text/javascript"></script>
 		<?php
 	},
 	0
@@ -78,6 +90,6 @@ add_shortcode(
 		if ( '' === $cbid ) {
 			return '';
 		}
-		return '<div class="cookie-declaration"><script id="CookieDeclaration" src="' . esc_url( 'https://consent.cookiebot.com/' . $cbid . '/cd.js' ) . '" type="text/javascript" async></script></div>';
+		return '<div class="cookie-declaration"><script id="CookieDeclaration" src="' . esc_url( 'https://consent.cookiebot.com/' . $cbid . '/cd.js' ) . '"' . bbq_cookiebot_culture_attr() . ' type="text/javascript" async></script></div>';
 	}
 );

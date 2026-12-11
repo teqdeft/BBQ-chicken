@@ -82,3 +82,18 @@ add_action(
 		}
 	}
 );
+
+/**
+ * The page text written for the language the page is shown in (the "On this page" section's "Spanish version"
+ * field), as HTML for bbq_legal_sections(). '' on the English site and while the field is empty: TranslatePress
+ * then translates the page text as usual. A legal text reads exactly as approved this way; TranslatePress
+ * translates it in pieces (cut at every italic "cookies"), which breaks the sentences.
+ */
+function bbq_legal_own_text( $text_es ) {
+	global $TRP_LANGUAGE; // phpcs:ignore WordPress.NamingConventions.ValidVariableName
+	if ( bbq_is_default_language() || 'es_ES' !== $TRP_LANGUAGE || '' === trim( (string) $text_es ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName
+		return '';
+	}
+	// Not the_content: after the English text went through it, WordPress runs its paragraphs after shortcode_unautop.
+	return do_shortcode( shortcode_unautop( wpautop( (string) $text_es ) ) );
+}

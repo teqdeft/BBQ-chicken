@@ -32,6 +32,8 @@
  *      their notes and the Madrid opening article.
  *  10  Careers: the three head-office roles from BLT's "New Positions needed" (Development Manager Iberia,
  *      Design & Construction Lead, Franchise Development Lead) after the vacancies already on the page.
+ *  11  Cookie policy (BLT's lawyers, December 2026): the paragraph on international data transfers in section 4,
+ *      and the Spanish site shows the policy's own Spanish text instead of the machine translation.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -1140,10 +1142,52 @@ function bbq_content_update_10() {
 	return array( 'Careers: ' . implode( ', ', $added ) . ' added to the vacancies.' );
 }
 
+/**
+ * 11 · Cookie policy, after review by BLT's lawyers (December 2026): section 4 gets their paragraph on
+ * international data transfers (as in inc/import/legal/cookie-policy.html), and the Spanish site shows the
+ * policy's own Spanish text (inc/import/legal/cookie-policy-es.html, in the "Spanish version" field of the
+ * "On this page" section) instead of TranslatePress's machine translation. Only where that text is not there yet.
+ */
+function bbq_content_update_11() {
+	$log  = array();
+	$page = get_page_by_path( 'cookie-policy' );
+	if ( ! $page ) {
+		return $log;
+	}
+
+	$text = str_replace( "\r\n", "\n", $page->post_content );
+	if ( false === strpos( $text, 'International data transfers' ) ) {
+		$file  = str_replace( "\r\n", "\n", (string) file_get_contents( BBQ_DIR . '/inc/import/legal/cookie-policy.html' ) );
+		$block = preg_match( '#<!-- wp:paragraph -->\n<p><strong>International data transfers\.</strong>.*?<!-- /wp:paragraph -->\n\n#s', $file, $m ) ? $m[0] : '';
+		$after = "in relation to user behaviour.</p>\n<!-- /wp:paragraph -->\n\n";
+		$at    = strpos( $text, $after );
+		$at    = false !== $at ? $at + strlen( $after ) : strpos( $text, "<!-- wp:shortcode -->\n[cookie_declaration]" );
+		if ( '' !== $block && false !== $at ) {
+			wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => substr_replace( $text, $block, $at, 0 ) ) ) );
+			$log[] = 'Cookie policy: the paragraph "International data transfers" added to section 4.';
+		} else {
+			$log[] = 'Cookie policy: section 4 was changed here, please add the paragraph "International data transfers" by hand.';
+		}
+	}
+
+	$i = bbq_section_index( $page->ID, 'legal_on_this_page' );
+	if ( false === $i ) {
+		$log[] = 'Cookie policy: the page has no "On this page" section, so the Spanish text was not added.';
+		return $log;
+	}
+	$key = 'sections_' . $i . '_text_es';
+	if ( '' === trim( (string) get_post_meta( $page->ID, $key, true ) ) ) {
+		update_post_meta( $page->ID, $key, wp_slash( (string) file_get_contents( BBQ_DIR . '/inc/import/legal/cookie-policy-es.html' ) ) );
+		update_post_meta( $page->ID, '_' . $key, 'field_legal_on_this_page_text_es' );
+		$log[] = 'Cookie policy: the Spanish site now shows the policy\'s own Spanish text (On this page → Spanish version of the page text).';
+	}
+	return $log;
+}
+
 /** Run the updates this site has not had yet. An update that returns false is tried again on the next visit. */
 function bbq_content_updates() {
 	$done    = (int) get_option( 'bbq_content_version', 0 );
-	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4', 5 => 'bbq_content_update_5', 6 => 'bbq_content_update_6', 7 => 'bbq_content_update_7', 8 => 'bbq_content_update_8', 9 => 'bbq_content_update_9', 10 => 'bbq_content_update_10' );
+	$updates = array( 1 => 'bbq_content_update_1', 2 => 'bbq_content_update_2', 3 => 'bbq_content_update_3', 4 => 'bbq_content_update_4', 5 => 'bbq_content_update_5', 6 => 'bbq_content_update_6', 7 => 'bbq_content_update_7', 8 => 'bbq_content_update_8', 9 => 'bbq_content_update_9', 10 => 'bbq_content_update_10', 11 => 'bbq_content_update_11' );
 	$log     = array();
 	foreach ( $updates as $version => $fn ) {
 		if ( $version <= $done ) {

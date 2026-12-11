@@ -208,9 +208,10 @@ function bbq_render_control( $type, $value, $name, $default, $args = array() ) {
 	switch ( $type ) {
 		case 'textarea':
 		case 'html':
+		case 'wysiwyg':
 			$rows = isset( $args['rows'] ) ? (int) $args['rows'] : ( strlen( (string) $value ) > 160 ? 4 : 2 );
 			echo '<textarea class="widefat" rows="' . esc_attr( $rows ) . '" name="' . esc_attr( $name ) . '"' . $ph . '>' . esc_textarea( (string) $value ) . '</textarea>'; // phpcs:ignore WordPress.Security.EscapeOutput
-			if ( 'html' === $type ) {
+			if ( in_array( $type, array( 'html', 'wysiwyg' ), true ) ) {
 				echo '<p class="description">Simple formatting allowed: &lt;strong&gt;, &lt;em&gt;, &lt;br&gt;, &lt;a href=""&gt;.</p>';
 			}
 			break;
@@ -343,6 +344,7 @@ function bbq_sanitize_value( $type, $raw, $default, $args = array() ) {
 		case 'textarea':
 			return str_replace( "\r\n", "\n", sanitize_textarea_field( (string) $raw ) );
 		case 'html':
+		case 'wysiwyg':
 			return str_replace( "\r\n", "\n", wp_kses_post( (string) $raw ) );
 		case 'image':
 			if ( is_numeric( $raw ) ) {
@@ -393,6 +395,7 @@ function bbq_normalize_for_compare( $value, $f ) {
 			$v = array_merge( array( 'label' => '', 'url' => '', 'new_tab' => false ), (array) $value );
 			return array( trim( $v['label'] ), bbq_url( $v['url'] ), (bool) $v['new_tab'] );
 		case 'html':
+		case 'wysiwyg':
 			return trim( str_replace( "\r\n", "\n", wp_kses_post( (string) $value ) ) );
 		case 'textarea':
 			return trim( str_replace( "\r\n", "\n", (string) $value ) );
